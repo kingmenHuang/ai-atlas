@@ -33,7 +33,7 @@
     <script defer src="render.js"></script>
     <script defer src="assets/qrcode.js"></script>
     <script defer src="poster.js?v=orbit13"></script>
-    <script defer src="studio.js?v=orbit13"></script>
+    <script defer src="studio.js?v=cards14"></script>
   </head>
   <body>
     <main>
@@ -108,8 +108,11 @@
     <dialog id="portable" aria-labelledby="portableTitle">
       <button class="close" aria-label="Close">×</button>
       <div class="key">AI ATLAS　/　2026</div>
-      <h2 id="portableTitle">Your year of AI chats, in one planet</h2>
-      <p>Open this link on your computer to count chats and discover your top models across supported apps and accounts. History stays local.</p>
+      <h2 id="portableTitle">Make your AI year in review</h2>
+      <p>Count your chats, active days and models across supported accounts. Only local records are used.</p>
+      <p>① Send this link to your computer. ② Download for your system. ③ Run locally and choose what to share.</p>
+      <button type="button" id="reportLink" style="color:#a0ecff;padding:6px 0 12px">Copy link for desktop ⧉</button>
+      <input id="manualReport" hidden readonly aria-label="URL" style="width:100%">
       <div class="platform"><button id="pcTab">Windows x64</button><button id="macTab">macOS</button></div>
       <div id="winInfo">
       <p>No Python or Git needed. Extract fully to a private, unsynced local drive outside C and the system drive. Open AI Atlas.exe.</p>

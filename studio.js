@@ -238,11 +238,23 @@
     $("#pcTab").setAttribute("aria-pressed", String(!mac));
     $("#macTab").setAttribute("aria-pressed", String(mac));
   }
+  $("#reportLink").onclick = async () => {
+    const url = "https://kingmenhuang.github.io/ai-atlas/" + (en ? "en.html" : "") + "?download=report";
+    try {
+      await navigator.clipboard.writeText(url);
+      $("#reportLink").textContent = en ? "Copied · open on your computer" : "已复制，请发到电脑上打开";
+    } catch {
+      const field = $("#manualReport");
+      field.value = url;
+      field.hidden = false;
+      field.select();
+    }
+  };
   $("#pcTab").onclick = () => platform(false);
   $("#macTab").onclick = () => platform(true);
   $("#download").onclick = () => portable.showModal();
   const invite = new URLSearchParams(location.search).get("download");
-  platform(invite === "mac" || (!invite && navigator.platform.startsWith("Mac")));
+  platform(invite === "mac" || (invite !== "windows" && navigator.platform.startsWith("Mac")));
   const guide = $("#guide");
   $("#prompt").onclick = async () => {
     const field = $("#promptText");
@@ -546,7 +558,7 @@
   window.addEventListener("hashchange", readState);
   new ResizeObserver(size).observe(c);
   readState();
-  if (invite === "windows" || invite === "mac") portable.showModal();
+  if (invite === "windows" || invite === "mac" || invite === "report") portable.showModal();
   size();
   requestAnimationFrame(tick);
 })();
