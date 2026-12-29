@@ -28,12 +28,12 @@
     <meta property="og:image:alt" content="AI ATLAS 2026, a planet with luminous cyan and violet rings" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/AtlasRoman.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="atlas.css?v=release12" />
+    <link rel="stylesheet" href="atlas.css?v=orbit13" />
     <script defer src="presets.js"></script>
     <script defer src="render.js"></script>
     <script defer src="assets/qrcode.js"></script>
-    <script defer src="poster.js?v=credits1"></script>
-    <script defer src="studio.js?v=release12"></script>
+    <script defer src="poster.js?v=orbit13"></script>
+    <script defer src="studio.js?v=orbit13"></script>
   </head>
   <body>
     <main>
@@ -56,6 +56,7 @@
       <section>
         <div id="content">
           <div id="intro" aria-live="polite">
+            <div class="purpose">Pick a phrase. Make your AI planet card.</div>
             <div class="key" id="eyebrow">2026 / My year with AI</div>
             <h1>One More Take</h1>
             <p id="message">Even my final draft got a sequel.</p>
@@ -99,20 +100,29 @@
         </div>
       </section>
       <footer>
-        <button id="download" aria-haspopup="dialog">↓ Windows</button>
+        <button id="download" aria-haspopup="dialog">↓ Windows / Mac</button>
         <button id="prompt" aria-haspopup="dialog">Copy prompt <span>⧉</span></button>
         <button id="privacy">Privacy & credits</button>
       </footer>
     </main>
     <dialog id="portable" aria-labelledby="portableTitle">
       <button class="close" aria-label="Close">×</button>
-      <div class="key">AI ATLAS　/　WINDOWS x64</div>
-      <h2 id="portableTitle">Create your planet offline</h2>
+      <div class="key">AI ATLAS　/　2026</div>
+      <h2 id="portableTitle">Your year of AI chats, in one planet</h2>
+      <p>Open this link on your computer to count chats and discover your top models across supported apps and accounts. History stays local.</p>
+      <div class="platform"><button id="pcTab">Windows x64</button><button id="macTab">macOS</button></div>
+      <div id="winInfo">
       <p>No Python or Git needed. Extract fully to a private, unsynced local drive outside C and the system drive. Open AI Atlas.exe.</p>
       <p>Unsigned build. Verify SHA-256 first and keep system protections on. Keep the HTML report private.</p>
       <a class="getZip" href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/AI-Atlas-Windows-x64.zip">↓ Download ZIP · v2026.1.0</a>
       <p><a href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/SHA256.txt">SHA256.txt</a>　<a href="https://github.com/kingmenHuang/ai-atlas/blob/main/BUILD.md">Review build</a></p>
-      <hr><p>macOS · Apple Silicon and Intel in development</p>
+      </div>
+      <div id="macInfo" hidden>
+        <p>Check About This Mac. Choose Apple Silicon for M-series chips or Intel for Intel processors. Unzip and open AI Atlas.app to reveal the report in Finder.</p>
+        <p>Developer preview without Developer ID signing or notarization. macOS may block launch. Keep its protections enabled.</p>
+        <p><a class="getZip" href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0-mac.1/AI-Atlas-arm64.zip">↓ Apple Silicon</a>　<a href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0-mac.1/AI-Atlas-arm64.sha256">SHA-256</a></p>
+        <p><a class="getZip" href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0-mac.1/AI-Atlas-x86_64.zip">↓ Intel</a>　<a href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0-mac.1/AI-Atlas-x86_64.sha256">SHA-256</a></p>
+      </div>
     </dialog>
     <dialog id="guide" aria-labelledby="guideTitle">
       <button class="close" aria-label="Close">×</button>

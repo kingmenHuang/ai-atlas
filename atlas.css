@@ -1082,3 +1082,10 @@ html:lang(en) .sharetools .row > * {
 #download {color:#a0ecff;font-weight:600;padding:8px 0}
 #portable .getZip {display:inline-block;padding:12px 20px;background:linear-gradient(110deg,#9ceaff,#d4bbff);color:#101539;text-decoration:none;border-radius:24px;font-weight:600}
 @media(max-width:420px){footer #prompt,footer #privacy,footer #download{font-size:11px;letter-spacing:0}}
+
+#portable {max-height:88svh;overflow:auto}
+.platform{display:flex;gap:8px;margin:16px 0}
+.platform button{padding:9px 14px;border:1px solid #adb7ff44;border-radius:22px;color:#c5caeb}
+.platform [aria-pressed=true]{color:#aaf5ff;background:#8ce9ff18;border-color:#92efffaa}
+.purpose{font:500 clamp(14px,1.15vw,19px)/1.6 system-ui;color:#dbf8ff;margin:0 0 10px}
+@media(max-width:420px){footer{margin-inline:3vw;flex-wrap:wrap;height:auto;min-height:44px}.hint{font-size:11px}}

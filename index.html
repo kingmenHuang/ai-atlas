@@ -25,12 +25,12 @@
     <meta property="og:image:alt" content="AI ATLAS 2026，青紫色粒子环绕的星球" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/AtlasSong.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="atlas.css?v=release12" />
+    <link rel="stylesheet" href="atlas.css?v=orbit13" />
     <script defer src="presets.js"></script>
     <script defer src="render.js"></script>
     <script defer src="assets/qrcode.js"></script>
-    <script defer src="poster.js?v=credits1"></script>
-    <script defer src="studio.js?v=release12"></script>
+    <script defer src="poster.js?v=orbit13"></script>
+    <script defer src="studio.js?v=orbit13"></script>
   </head>
   <body>
     <main>
@@ -59,6 +59,7 @@
       <section>
         <div id="content">
           <div id="intro" aria-live="polite">
+            <div class="purpose">选一句年度口头禅，做张 AI 星球卡</div>
             <div class="key" id="eyebrow">2026　我的 AI 年度四字</div>
             <h1>再改一版</h1>
             <p id="message">今年的终稿，也有了续集。</p>
@@ -97,20 +98,29 @@
         </div>
       </section>
       <footer>
-        <button id="download" aria-haspopup="dialog">↓ Windows 下载</button>
+        <button id="download" aria-haspopup="dialog">↓ 电脑年报 · Windows / Mac</button>
         <button id="prompt" aria-haspopup="dialog">复制提示词 <span>⧉</span></button>
         <button id="privacy">隐私与开源</button>
       </footer>
     </main>
     <dialog id="portable" aria-labelledby="portableTitle">
       <button class="close" aria-label="关闭">×</button>
-      <div class="key">AI ATLAS　/　WINDOWS x64</div>
-      <h2 id="portableTitle">在本机生成你的星球</h2>
+      <div class="key">AI ATLAS　/　2026</div>
+      <h2 id="portableTitle">把一年的 AI 对话变成星球</h2>
+      <p>在电脑上汇总多个 AI 工具和账号的本地历史，看看你聊了多少次、最常用哪些模型。无需上传聊天记录。请在电脑上打开此链接。</p>
+      <div class="platform"><button id="pcTab">Windows x64</button><button id="macTab">macOS</button></div>
+      <div id="winInfo">
       <p>无需安装 Python 或 Git。请完整解压到非 C、非系统盘的私有目录，避开云同步文件夹，然后双击 AI Atlas.exe。</p>
       <p>此版未签名。请先核对 SHA-256，保留系统安全防护。完整年报仅供本人查看。</p>
-      <a class="getZip" href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/AI-Atlas-Windows-x64.zip">↓ 下载便携版 · v2026.1.0</a>
+      <a class="getZip" href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/AI-Atlas-Windows-x64.zip">↓ Windows 下载 · v2026.1.0</a>
       <p><a href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/SHA256.txt">SHA256.txt</a>　<a href="https://github.com/kingmenHuang/ai-atlas/blob/main/BUILD.md">查看构建流程</a></p>
-      <hr><p>macOS · Apple Silicon 和 Intel 版开发中</p>
+      </div>
+      <div id="macInfo" hidden>
+        <p>在「关于本机」查看芯片。M 系列选 Apple Silicon，Intel 处理器选 Intel。解压后打开 AI Atlas.app，生成后会在访达中选中年报。</p>
+        <p>开发预览版，尚无 Apple 开发者签名及公证。系统可能阻止打开，请保留安全防护。</p>
+        <p><a class="getZip" href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0-mac.1/AI-Atlas-arm64.zip">↓ Apple Silicon</a>　<a href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0-mac.1/AI-Atlas-arm64.sha256">SHA-256</a></p>
+        <p><a class="getZip" href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0-mac.1/AI-Atlas-x86_64.zip">↓ Intel</a>　<a href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0-mac.1/AI-Atlas-x86_64.sha256">SHA-256</a></p>
+      </div>
     </dialog>
     <dialog id="guide" aria-labelledby="guideTitle">
       <button class="close" aria-label="关闭">×</button>

@@ -150,8 +150,8 @@
       en ? "Customize" : "调整样式",
     ][mode];
     $("#tip").textContent = [
-      en ? "No sign-in. Your chats stay private." : "自选生成 · 不用登录，不读取聊天记录",
-      en ? "Pick a phrase, color and font. Drag to turn." : "选择短句、配色和字体，拖动星球试试",
+      en ? "Cards use no chats. Download below for a real report." : "网页只做卡片，不读取对话。真实年报点下方电脑下载",
+      en ? "Pick a phrase, color and font. Drag to turn." : "自选样式，不读取聊天。真实年报请用电脑版",
       en ? "Only preset codes go in your link." : "分享链接只包含预设样式编号",
     ][mode];
     $("#pname").textContent = p[0];
@@ -232,7 +232,17 @@
   };
   $("#learn").onclick = $("#privacy").onclick = () => info.showModal();
   const portable = $("#portable");
+  function platform(mac) {
+    $("#macInfo").hidden = !mac;
+    $("#winInfo").hidden = mac;
+    $("#pcTab").setAttribute("aria-pressed", String(!mac));
+    $("#macTab").setAttribute("aria-pressed", String(mac));
+  }
+  $("#pcTab").onclick = () => platform(false);
+  $("#macTab").onclick = () => platform(true);
   $("#download").onclick = () => portable.showModal();
+  const invite = new URLSearchParams(location.search).get("download");
+  platform(invite === "mac" || (!invite && navigator.platform.startsWith("Mac")));
   const guide = $("#guide");
   $("#prompt").onclick = async () => {
     const field = $("#promptText");
@@ -536,6 +546,7 @@
   window.addEventListener("hashchange", readState);
   new ResizeObserver(size).observe(c);
   readState();
+  if (invite === "windows" || invite === "mac") portable.showModal();
   size();
   requestAnimationFrame(tick);
 })();

@@ -2,7 +2,7 @@
 
 [Windows x64 ZIP](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/AI-Atlas-Windows-x64.zip) · [SHA-256](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/SHA256.txt) · [Build and verify](BUILD.md)
 
-Unsigned portable build. Extract to a private unsynced non-system drive outside C. Mac builds are experimental. Git and Python are needed only for the prompt flow.
+Unsigned portable build. Extract to a private unsynced non-system drive outside C. [macOS previews](https://github.com/kingmenHuang/ai-atlas/releases/tag/v2026.1.0-mac.1) are experimental and not notarized. Git and Python are needed only for the prompt flow.
 
 First run downloads pinned wheels before local analysis. In Share, opt in to all recognized tool and model names and save each page separately.
 

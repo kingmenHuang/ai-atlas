@@ -2,7 +2,7 @@
 
 [Windows x64 ZIP](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/AI-Atlas-Windows-x64.zip) · [SHA-256](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/SHA256.txt) · [构建与验证](BUILD.md)
 
-便携版未签名，无需 Git 或 Python。解压至非 C、非系统盘的私有非同步目录。macOS 双架构预览正在开发。下方环境要求仅适用于提示词流程。
+便携版未签名，无需 Git 或 Python。解压至非 C、非系统盘的私有非同步目录。[Mac 双架构预览下载](https://github.com/kingmenHuang/ai-atlas/releases/tag/v2026.1.0-mac.1)，未公证。下方环境要求仅适用于提示词流程。
 
 首次运行先下载并校验依赖，再本地分析。分享卡可勾选全部工具和可识别模型名称，多页请逐页保存。
 

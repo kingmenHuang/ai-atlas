@@ -185,6 +185,7 @@ function compose(canvas, state, format = 0, page = 0, qr = true, seconds = null,
   if (qr && !cover && !moving) {
     const gap = wide ? 24 : round(w * 0.023),
       span = round(w * (wide ? 0.103 : 0.143));
+    text(en ? "Make a card" : "扫码做星球卡", w-gap-span/2, h-gap-span-12, span*.14, song, "#d9f5ff", "center", span);
     stampQR(p, shareURL(state), w - gap - span, h - gap - span, span);
   }
   p.restore();
