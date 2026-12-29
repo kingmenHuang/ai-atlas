@@ -121,14 +121,7 @@ nav {
   gap: 26px;
   font-size: 13px;
 }
-nav .about {
-  border-radius: 28px;
-  padding: 7px 15px;
-  border: 1px solid #b4d2ff42;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+
 section {
   position: relative;
   flex: 1;
@@ -504,9 +497,7 @@ dialog hr {
   nav a {
     display: none;
   }
-  nav .about {
-    padding: 5px 11px;
-  }
+
   .brand {
     font-size: 13px;
     gap: 7px;
@@ -584,11 +575,7 @@ dialog hr {
   font-size: 0.91em;
 }
 
-nav .about span {
-  font-size: 19px;
-  line-height: 1;
-  color: var(--tone);
-}
+
 #content {
   width: 43%;
   margin-left: 6%;
@@ -858,9 +845,7 @@ button:disabled {
   .sharetools .row {
     gap: 5px;
   }
-  nav .about {
-    display: flex;
-  }
+
   .sharetools .fine {
     padding-top: 6px;
   }
@@ -906,9 +891,7 @@ button:disabled {
   nav {
     gap: 6px;
   }
-  #learn {
-    display: none;
-  }
+
   #message {
     letter-spacing: 0;
   }
@@ -1059,10 +1042,7 @@ html:lang(en) .sharetools .row > * {
   nav {
     gap: 5px;
   }
-  nav a.about {
-    padding: 6px 8px;
-    font-size: 11px;
-  }
+
   html:lang(en) #options button {
     font-size: 12px;
     padding: 5px 0;
