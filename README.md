@@ -1,5 +1,7 @@
 # AI ATLAS · 我的 AI 星图
 
+[复制年报提示词](PROMPT.md) · [查看 Skill](SKILL.md) · 需要 Windows 和 Python 3.11+。网页只复制指令，本机引擎按已知工具目录读取，可另指定 JSON 导出。请勿提交报告或对话。
+
 **[English documentation](README.en.md) · [English app](https://kingmenhuang.github.io/ai-atlas/en.html)**
 
 [**制作一颗 3D 星球**](https://kingmenhuang.github.io/ai-atlas/)　·　[看一颗示例星球](https://kingmenhuang.github.io/ai-atlas/#v1-b310)　·　[Kingmen](https://github.com/kingmenHuang)

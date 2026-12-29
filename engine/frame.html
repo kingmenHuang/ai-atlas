@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 · AI ATLAS | 私人年报</title>
+<style>
+@font-face{font-family:Roman;src:url(data:font/woff2;base64,__Roman__)}
+@font-face{font-family:Script;src:url(data:font/woff2;base64,__Hand__)}
+@font-face{font-family:Brand;src:url(data:font/woff2;base64,__Brand__)}
+:root{color-scheme:dark;--a:#9feaff;--b:#dbb8ff;--w:#f1f4ff;--dim:#a3afce;--line:#bbd9ff23;--bg:#06091a;--n:Roman,Georgia,serif;--s:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}body{background:radial-gradient(ellipse 58% 600px at 75% 275px,#20204d77,transparent),radial-gradient(ellipse 80% 800px at 12% 70%,#12153c80,transparent),var(--bg);margin:0;color:var(--w);font:15px/1.75 "Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{max-width:1220px;margin:auto;padding:0 5% 48px}header,.row,footer,.ctl,.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:23px 0;border-bottom:1px solid var(--line)}.brand{font:16px Brand,Arial;display:flex;align-items:center;gap:12px}.mark{width:26px;height:26px;border-radius:50%;box-shadow:inset 2px 3px 8px 1px #96e7ff,0 0 14px #66bfff55;position:relative}.mark:after{content:'';position:absolute;inset:8px -7px;transform:rotate(-30deg);border:1px solid var(--b);border-radius:60%}.by{font:19px Script,serif;color:var(--b)}.badge,.tag{color:var(--a);font-size:11px;letter-spacing:2.3px;text-transform:uppercase;font-weight:600}.badge{letter-spacing:1.2px}button,select{background:#0d1329;border:1px solid #94b5e145;color:#e3edff;padding:8px 15px;border-radius:24px;font:inherit;font-size:13px;cursor:pointer;max-width:100%}button:hover,select:hover,button:focus-visible,select:focus-visible{border-color:var(--a);color:var(--a)}button:focus-visible,select:focus-visible{outline:2px solid #abdfff}
+.hero{position:relative;min-height:500px;display:grid;grid-template-columns:46% 54%;align-items:center;padding:22px 0 32px}
+#universe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.73;mask-image:linear-gradient(90deg,#0003,#000)}
+#orb{width:119%;height:auto;margin:-4% -10%;display:block;cursor:grab;touch-action:pan-y;max-width:none;aspect-ratio:1.21}
+.planet{position:relative}.planet button{position:absolute;bottom:6%;right:0;font-size:12px;backdrop-filter:blur(5px);background:#06091a77}
+.lead{position:relative;z-index:1;padding:36px 0}.year{display:flex;align-items:center;gap:12px}.year:before{content:'';width:37px;height:1px;background:var(--a)}h1,h2,h3,p{margin:0}h1{font:600 clamp(42px,5.2vw,75px)/1.22 var(--s);letter-spacing:.07em;margin:18px 0;background:linear-gradient(114deg,#fff 10%,var(--a) 57%,var(--b));background-clip:text;color:transparent;text-shadow:0 6px 40px #6595f733}html:lang(en) h1{font:clamp(38px,4.3vw,65px)/1.15 var(--n);letter-spacing:0}h2{font:600 clamp(23px,2.7vw,34px)/1.45 var(--s);margin:6px 0 12px}html:lang(en) h2{font-family:var(--n);font-size:clamp(22px,2.4vw,32px);font-weight:400}h3{font-weight:500;font-size:17px;margin:0 0 15px}p{color:#c9d2ee}small,.hint,footer{font-size:13px;color:var(--dim)}.lead p{font-size:17px;max-width:440px}.lead .hint{margin-top:18px}strong{color:var(--a);font-weight:500}.ctl{border-block:1px solid var(--line);padding:14px 0}.ctl label{color:#ccd6f8;font-size:13px;display:flex;align-items:center;gap:12px;max-width:100%}.ctl select{flex:1;min-width:0}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);padding:34px 0 8px}.stat{border-left:1px solid var(--line);padding-left:24px}.stat:first-child{padding:0;border:0}
+.big{font:clamp(29px,4vw,50px)/1.35 var(--n);font-variant-numeric:tabular-nums;color:#e3f6ff}.stat small{display:block}
+section{margin-top:60px}.panel{padding:26px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(132deg,#141e3a88,#0d102280);min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.grid .panel{display:flex;flex-direction:column}.tip{margin-top:16px}
+.bars{display:flex;gap:clamp(3px,1vw,14px);height:166px;align-items:flex-end;margin:15px 0 11px}.unit{display:flex;align-items:center;justify-content:flex-end;height:100%;flex:1;flex-direction:column;min-width:0}.unit i,.track i{display:block;width:100%;border-radius:3px;background:linear-gradient(to top,#6380e1,#8fe7fc)}.unit i.max{background:linear-gradient(#f8d5ff,#a877ff);box-shadow:0 0 22px #be8dff42}.unit small{font-size:11px;line-height:1.8}.axis{color:var(--dim);font-size:11px;display:flex;justify-content:space-between}.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-template-columns:repeat(53,1fr);gap:clamp(2px,.32vw,4px);margin:24px 0 12px}.heat span{border-radius:18%;aspect-ratio:1;background:#28334d70}.heat span:hover{outline:1px solid white}.heat .empty{visibility:hidden}
+.detail{display:flex;flex-direction:column;gap:15px}.track{height:5px;margin-top:6px;background:#b5c8fa13;border-radius:4px}.track i{background:linear-gradient(90deg,#756bec,var(--a));height:100%}.detail .row{font-size:14px;line-height:1.4}.detail .row b{font-weight:500;color:#c4cfee}.note{font:500 22px/1.65 var(--s);color:#dfeaff;padding-left:18px;border-left:2px solid var(--b);margin:24px 0}html:lang(en) .note{font-family:Georgia,serif}
+.table{overflow:auto;margin-top:17px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{text-align:right;border-bottom:1px solid var(--line);padding:12px 12px 12px 0}th{color:var(--dim);font-weight:400;font-size:12px}td:first-child,th:first-child{text-align:left}td button{padding:4px 10px;color:var(--a);font-size:14px;background:none;border:0;text-align:left}td button:hover{text-decoration:underline}.active{background:#a7a5ff12}
+details{margin-top:22px;border-block:1px solid var(--line);padding:16px 0}summary{cursor:pointer;color:#cddfff}details p{margin:12px 0;font-size:14px}.tag em{font-style:normal;color:var(--b);padding-right:10px}footer{margin-top:38px}#screen{position:fixed;inset:0;background:#06091a;z-index:20;text-align:center;padding-top:38vh}#screen[hidden]{display:none}body.covered main{visibility:hidden}#restore{margin-top:25px}
+@media(max-width:850px){.hero{min-height:390px}.grid{grid-template-columns:1fr}.lead p{font-size:15px}.panel{padding:20px}.badge{display:none}.stat{padding-left:12px}}
+@media(max-width:650px){main{padding:0 5.4% 35px}header{padding:16px 0}.brand{font-size:13px;gap:7px}.by{font-size:16px}.mark{width:18px;height:18px}.mark:after{inset:5px -5px}.top{gap:6px}.top button{font-size:12px;padding:6px 9px}.hero{display:block;padding:0 0 18px}.lead{text-align:center;padding:34px 0 0}.lead p{margin:auto}.year{justify-content:center}.year:before{display:none}h1{margin:12px 0;font-size:43px}.lead .hint{margin-top:10px}#orb{margin:0 -5%;width:110%}.planet button{bottom:0}.numbers{grid-template-columns:1fr 1fr;gap:24px 0;padding-top:24px}.stat:nth-child(3){border:0;padding:0}.big{font-size:33px}.ctl{gap:8px}.ctl label{width:100%}.ctl .hint{font-size:12px}section{margin-top:40px}.panel{padding:17px 14px;border-radius:15px}.heat{gap:1.5px}.note{font-size:19px}.bars{height:150px;gap:4px}.unit small{font-size:10px}.amount{display:none}footer{font-size:12px}}
+.unit small.amount{font-size:clamp(9px,.79vw,11px);white-space:nowrap}
+@media(min-width:851px) and (max-width:1100px){.bars{gap:5px}.unit small.amount{font-size:9px}}
+#byline{font:italic 16px Georgia,"Microsoft YaHei",serif;max-width:32vw;line-height:1.4;color:#bfcae3}
+#credit{margin:0;border:0;padding:0;font-size:13px}#credit summary{color:var(--dim)}
+#credit[open]{flex-basis:100%;order:3}#credit input,#credit select{margin:8px 6px 6px 0;max-width:100%;font-size:15px}
+#credit input{border-radius:13px;border:1px solid var(--line);background:#0d1329;color:#eff6ff;padding:8px 12px}
+#credit small{display:block}#credit [hidden],#byline[hidden]{display:none}
+#cards{width:min(940px,95vw);max-height:94svh;border:1px solid #506285;border-radius:22px;padding:22px;background:#0c1227;color:#edf4ff}#cards::backdrop{background:#020513da}.cardgrid{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:22px;margin-top:16px}#card{width:100%;max-height:65svh;object-fit:contain}#cards p{font-size:13px;margin:12px 0}#choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}#cards label{font-size:14px;cursor:pointer}#cards input{accent-color:#91ebff;margin-right:7px}#savecard,#makecard{background:linear-gradient(110deg,#9ceaff,#d4bbff);color:#101539;font-weight:600}#cards #summarycard{color:#9ae8ff}@media(max-width:780px){.cardgrid{grid-template-columns:100%;gap:10px}#card{max-height:30svh}#cards{padding:16px}}
+@font-face{font-family:OrbitBrush;src:url(data:font/woff2;base64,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)}html:lang(zh-CN) h1{font-family:OrbitBrush,SimSun;font-weight:400}.lead .orbitnote{font-size:14px;color:var(--a);margin-top:14px}
+</style></head>
+<body><main>
+<header><div class="brand"><i class="mark"></i>AI ATLAS <span class="by" id="byline" hidden></span></div><div class="top"><span class="badge">Private · Offline</span><button id="lang">English</button><button id="veil">隐藏数据</button></div></header>
+<div class="hero"><canvas id="universe" aria-hidden="true"></canvas><div class="lead" id="lead"></div><div class="planet"><canvas id="orb" width="1050" height="868" aria-label="3D planet"></canvas><button id="pause"></button></div></div>
+<div class="ctl" id="controls"><label><span id="filter"></span><select id="scope"></select></label><button id="makecard">生成脱敏分享卡</button><details id="credit"><summary id="signlabel">署名</summary>
+<select id="sign" aria-labelledby="signlabel" autocomplete="off">
+<option id="blank" value="none" selected>不署名</option>
+<option id="custom" value="custom">我的昵称</option>
+<option id="author" value="project">项目署名</option>
+</select><input type="text" id="alias" maxlength="20" aria-labelledby="custom" autocomplete="off" spellcheck="false" hidden dir="auto">
+<small id="signnote"></small></details><div class="hint" id="private"></div></div>
+<div id="content"></div>
+<footer><span>AI ATLAS &nbsp; / &nbsp; 2026</span><span id="stamp"></span></footer>
+</main><dialog id="cards"><div class="row"><b>2026　/　AI ATLAS</b><button id="closecard">关闭</button></div>
+<div class="cardgrid"><canvas id="card"></canvas><div><select id="layout" aria-label="Format"><option value="0">X / Twitter · 16∶9</option><option value="1">朋友圈 / Moments · 1∶1</option><option value="2">小红书 / RedNote · 3∶4</option><option value="3">抖音 / Douyin · 9∶16</option></select>
+<label><input type="checkbox" id="personalplanet"><span id="personaltext"></span></label><p id="tipcard"></p><div id="choices"></div><label><input type="checkbox" id="maker"><span id="authorcard"></span></label><p id="summarycard"></p>
+<button id="savecard"></button> <small> 请保存至 E 盘 / Save to E</small><p role="status" id="messagecard"></p></div></div></dialog><div id="screen" hidden><div class="tag">AI ATLAS &nbsp; ✦ &nbsp; PRIVATE</div><button id="restore"></button></div>
+<script>
+(()=>{"use strict";
+const palettes=/*COLORS*/;
+/*SKY*/
+const dataset=/*SUMMARY*/;
+const $=id=>document.getElementById(id),views=[dataset.all,...dataset.tools,...dataset.accts];
+let en=false,ix=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tr=(a,b)=>en?b:a,fmt=x=>Number(x).toLocaleString("en-US"),pct=(n,total)=>total?Math.round(n*100/total)+'%':'—',pad=n=>String(n).padStart(2,'0');
+const subject={'软件与自动化':'Software & automation','硬件与工程':'Hardware & engineering','设计与创作':'Design & creative work','文档与数据':'Documents & data','AI 工具与研究':'AI tools & research','比较与学习':'Learning & comparisons','其他与简短追问':'Other & short follow-ups'};
+function label(x){return en?(subject[x]||x.replace('全部工具与账号','All tools and accounts').replace('账号 ','Account ').replace('归属未知','Unassigned')):x}
+function bar(pairs){let maxN=Math.max(...pairs.map(p=>p[1]),1);return '<div class="detail">'+pairs.map(([name,n])=>'<div><div class="row"><span>'+label(name)+'</span><b>'+fmt(n)+'</b></div><div class="track"><i style="width:'+Math.max(1.2,100*n/maxN)+'%"></i></div></div>').join('')+'</div>'}
+function bars(data,hours=false){
+ let mx=Math.max(...data,1);return '<div class="bars">'+data.map((n,i)=>'<div class="unit" title="'+(hours?pad(i)+':00':(i+1)+tr(' 月',' / 12'))+' · '+fmt(n)+'"><small class="amount">'+(n&&!hours?fmt(n):'')+'</small><i class="'+(n===mx?'max':'')+'" style="height:'+(n?Math.max(2,Math.round(65*n/mx)):1)+'%;opacity:'+(n?1:.18)+'"></i><small>'+(hours?(i%4?'&nbsp;':pad(i)):i+1)+'</small></div>').join('')+'</div>'
+}
+function heat(v){
+ const dates=Object.entries(v.daily),peak=v.peak[1],last=(Date.parse(dataset.cut.slice(0,10))-Date.UTC(2026,0,1))/86400000;
+ let html='<div class="heat" aria-hidden="true">'+'<span class="empty"></span>'.repeat(3);
+ for(let i=0;i<365;i++){
+  let n=v.daily[i]||0,date=new Date(Date.UTC(2026,0,1+i)).toISOString().slice(5,10);
+  let c=n?(n===peak?'#f0c4ff':'hsl('+(237-52*Math.sqrt(n/peak))+' 86% '+(39+39*Math.sqrt(n/peak))+'%)'):'#202941';
+  html+='<span title="'+date+' · '+fmt(n)+'" style="background:'+c+';opacity:'+(i>last ? 0.1 : 1)+'"></span>'
+ }
+ return html+'</div><div class="axis"><span>'+tr('1 月','JAN')+'</span><span>'+tr('4 月','APR')+'</span><span>'+tr('7 月','JUL')+'</span><span>'+tr('10 月','OCT')+'</span><span>'+tr('12 月','DEC')+'</span></div>'
+}
+const tag=(n,x)=>'<div class="tag"><em>'+n+' /</em>'+x+'</div>';
+const stats=(n,x)=>'<div class="stat"><div class="big">'+fmt(n)+'</div><small>'+x+'</small></div>';
+const block=(h,b,x)=>'<div class="panel"><h3>'+h+'</h3>'+b+'<p class="hint tip">'+x+'</p></div>';
+function accountTable(){
+ const list=dataset.accts;
+ let head=[tr('工具与匿名账号','Tool & account'),tr('输入','Inputs'),tr('会话','Chats'),tr('活跃日','Days'),tr('最常见模型标签','Top model label'),tr('首末记录','First / last')];
+ return '<div class="table"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+list.map(v=>'<tr class="'+(views[ix]===v?'active':'')+'"><td><button data-ix="'+views.indexOf(v)+'">'+label(v.name)+'</button></td><td>'+fmt(v.n)+'</td><td>'+fmt(v.sessions)+'</td><td>'+fmt(v.days)+'</td><td>'+(v.models[0]?.[0]||'—')+'</td><td>'+v.first+' → '+v.last+'</td></tr>').join('')+'</tbody></table></div>'
+}
+function render(){
+ $('makecard').textContent=tr('生成脱敏分享卡','Create share card');
+ const v=views[ix],tot=dataset.all;
+ const most=v.months.indexOf(Math.max(...v.months))+1,hr=v.hours.indexOf(Math.max(...v.hours)),[longest,from,to]=v.span;
+ let focus=v.topics.find(([k])=>k!=='其他与简短追问'),tagged=v.topics.reduce((a,x)=>a+x[1],0);
+ let popular=focus?label(focus[0]):'',over=v.multi;
+ skyState=forge(v);let title=legends[skyState.kind][+en];
+ let story=v.ret?tr('有 <strong>'+fmt(v.ret)+'</strong> 段对话，隔了一天或更久，你又回来接着聊。最长的一段，你在年内输入了 <strong>'+fmt(v.deep)+'</strong> 次。','You came back on another day to <strong>'+fmt(v.ret)+'</strong> conversations. Your longest thread held <strong>'+fmt(v.deep)+'</strong> inputs this year.'):tr('在有记录的 <strong>'+fmt(v.days)+'</strong> 天里，你留下了 <strong>'+fmt(v.n)+'</strong> 次输入。','Across <strong>'+fmt(v.days)+'</strong> recorded days, you left <strong>'+fmt(v.n)+'</strong> inputs.');
+ document.documentElement.lang=en?'en':'zh-CN';
+ document.title='AI ATLAS · 2026 / '+tr('私人年报','Private edition');
+ $('lang').textContent=tr('English','中文');$('veil').textContent=tr('隐藏数据','Hide data');$('restore').textContent=tr('恢复查看','Show report');
+ $('lead').innerHTML='<div class="year tag">2026 &nbsp; / &nbsp; MY YEAR WITH AI</div><h1>'+title+'</h1><p>'+story+'</p><div class="hint">'+label(v.name)+' &nbsp; ✦ &nbsp; '+v.first+' – '+v.last+'</div>';
+ $('scope').innerHTML=views.map((x,i)=>'<option value="'+i+'">'+(i>dataset.tools.length?'↳ ':'')+label(x.name)+'</option>').join('');$('scope').value=String(ix);
+ $('signlabel').textContent=tr('署名','Signature');$('blank').textContent=tr('不署名','Unsigned');
+ $('custom').textContent=tr('我的昵称','My nickname');$('author').textContent=tr('项目署名','Project credit');
+ $('alias').placeholder=tr('输入昵称','Enter a nickname');
+ $('signnote').textContent=tr('只在本次查看时显示，刷新后清除。','Shown for this viewing only. Reload to clear.');
+ $('filter').textContent=tr('查看范围','View');$('private').textContent=tr('仅限本机 · 含个人使用统计，请勿转发','Private offline report · Keep this file to yourself');
+ $('stamp').textContent=tr('数据截至 ','Through ')+dataset.cut;
+ let body='<div class="numbers">'+stats(v.n,tr('用户输入次数','Recorded inputs'))+stats(v.sessions,tr('有输入的会话','Conversations'))+stats(v.days,tr('活跃天数','Active days'))+stats(longest,tr('最长连续天数','Longest streak'))+'</div>';
+ body+='<section>'+tag('01','Rhythm')+'<h2>'+tr('你的 '+v.days+' 天，落在这里','Your '+v.days+' days in orbit')+'</h2>';
+ let peakText=tr(v.peak[0].slice(5)+' 是记录最密的一天，有 '+fmt(v.peak[1])+' 次输入。',v.peak[0].slice(5)+' was a peak day with '+fmt(v.peak[1])+' inputs. ');
+ if(longest>1)peakText+=tr('从 '+from+' 到 '+to+'，连续 '+longest+' 天都有你发出的消息。','From '+from+' to '+to+', you sent messages on '+longest+' days in a row.');
+ body+='<div class="panel"><p>'+peakText+'</p>'+heat(v)+'<p class="hint tip">'+tr('每格一天，周一在上。越亮表示输入越多，粉色标出最高值。暗格表示未找到记录。','Each square is a day, Monday first. Brighter days had more inputs. Pink marks the peak. Dark squares have no recorded inputs.')+'</p></div>';
+ body+='<div class="grid">'+block(tr('每月输入','Month by month'),bars(v.months),tr(most+' 月记录最多，共 '+fmt(v.months[most-1])+' 次，占所选范围的 '+pct(v.months[most-1],v.n)+'。','Month '+most+' led with '+fmt(v.months[most-1])+' inputs ('+pct(v.months[most-1],v.n)+').'))+block(tr('一天中的节奏','Around the clock'),bars(v.hours,true),tr('输入高峰在 '+pad(hr)+':00–'+pad(hr)+':59。凌晨 0 至 5 点前有 '+fmt(v.late)+' 次输入。','Your busiest hour was '+pad(hr)+':00–'+pad(hr)+':59, with '+fmt(v.late)+' inputs across all days between midnight and 5 am.'))+'</div></section>';
+ body+='<section>'+tag('02','Constellations')+'<h2>'+tr('你和哪些 AI 一起工作','The AI you worked with')+'</h2>';
+ body+='<div class="grid">'+block(tr('工具 · 输入次数','Inputs by tool'),bar(v.tools),over?tr('有 '+over+' 天，你在至少两种工具里留下了输入。','You used at least two tools on '+over+' days.'):tr('根据有日期的用户输入统计。','Counts are based on dated user inputs.'))+block(tr('模型标签 · 涉及会话数','Conversations by model label'),bar(v.models)||'<small>'+tr('缺少可核验的标签。','No verifiable labels.')+'</small>',tr(fmt(v.known)+' 段会话带有可识别的模型标签。标签来自会话配置或日志，同一会话可能出现多个模型。','Recognizable labels occur in '+fmt(v.known)+' conversations. Settings and logs can list more than one model per conversation.'))+'</div></section>';
+ body+='<section>'+tag('03','Curiosity')+'<h2>'+tr('那些追问，去了哪里','Where your questions led')+'</h2>';
+ body+='<div class="grid">'+block(tr('输入主题 · 本地估算','Themes · local estimate'),bar(v.topics),tr('对 '+fmt(tagged)+' 条可读文本按关键词粗分，每条只归一类。简短追问、粘贴内容会影响结果。','Keyword rules assigned one theme per readable input across '+fmt(tagged)+' texts. Short replies and pasted text can skew estimates.'))+'<div class="panel"><div class="tag">Field notes</div><p class="note">'+(focus?tr('在能辨认主题的输入里，「'+popular+'」出现得最多，有 '+fmt(focus[1])+' 次。','Your most common recognizable theme was '+popular+', with '+fmt(focus[1])+' inputs.'):tr('这一组记录没有足够的主题线索。','There was too little text to name a theme.'))+'</p><p>'+tr('每段会话的输入次数中位数是 '+fmt(v.med)+'。最长的一段有 '+fmt(v.deep)+' 次。','The median conversation held '+fmt(v.med)+' inputs. The longest held '+fmt(v.deep)+'.')+'</p><p class="hint tip">'+tr('色彩取决于输入时段，活跃日和续聊比例影响轨道，日均输入改变星点。每种工具增加一颗伴星，最多五颗。','Timing shapes color, active days and revisits tilt rings, inputs per day shift particles. Each tool adds a companion, up to five.')+'</p></div></div></section>';
+ body+='<section>'+tag('04','Identities · All tools')+'<h2>'+tr('换了账号，也能看见这一年','One year across accounts')+'</h2><p>'+tr('全部记录里识别出 '+tot.accounts+' 个工具内账号。点击下方任意一行的名称，可单独查看。','There are '+tot.accounts+' identifiable accounts within tools. Select a name below to explore it.')+(tot.joint?tr(' 有 '+fmt(tot.joint)+' 天，同一工具内的多个账号都有输入。',' On '+fmt(tot.joint)+' days, more than one account was active in the same tool.'):'')+'</p>'+accountTable()+'<p class="hint tip">'+tr('账号在各工具内独立编号。不同工具的「账号 01」没有身份关联。「归属未知」可能包含多个账号，不计入可识别账号数。活跃天数按日期去重。','Account numbers restart for each tool. Unassigned rows may cover several accounts and do not increase the account count. Active days count unique dates.')+'</p></section>';
+ let allTraces=dataset.traces.join(' · '),unknown=Object.entries(dataset.undated).filter(x=>x[1]).map(([t,n])=>t+' × '+fmt(n)).join(' · ');
+ body+='<section>'+tag('05','Coverage')+'<h2>'+tr('这份年报能看见什么','What this report covers')+'</h2><div class="panel"><p>'+tr('所选范围有 '+fmt(v.n-v.fallback-v.indexed)+' 条逐条记录、'+fmt(v.indexed)+' 条从输入时间索引补齐的记录，以及 '+fmt(v.fallback)+' 条只保留末次输入时间的记录。实际使用可能更多。','The selected view includes '+fmt(v.n-v.fallback-v.indexed)+' detailed inputs, '+fmt(v.indexed)+' additional dated events, and '+fmt(v.fallback)+' last-input records. Actual activity may be higher.')+'</p><p class="tip hint">'+tr('整机统计范围为 2026-01-01 至 '+dataset.cut+'。只统计本机可读且能核实日期的记录，未导出的云端对话不在范围内。','Local coverage is 2026-01-01 through '+dataset.cut+'. Only readable, dated records on this computer count. Cloud-only chats are outside this report.')+'</p>';
+ if(allTraces)body+='<p class="tip hint">'+tr('发现名称线索但未确认独立对话来源，未据此增加用量。','Names found without a verified transcript. These add no usage.')+'<br>'+allTraces+'</p>';
+ body+='<details><summary>'+tr('统计口径、缺失记录与隐私','Counting rules, gaps and privacy')+'</summary>';
+ const notes=[
+ tr('以有日期的用户输入为单位。按消息标识或时间与文本指纹去重，尽量排除后台任务、子代理、系统上下文、工具调用和模型回复。跨工具复制或缺少标识的记录仍可能有误差。','Dated user inputs are deduplicated by message ID or matching time and text. Filters exclude known background tasks, subagents, system context, tool calls and assistant replies. Missing identifiers and copied chats can introduce errors.'),
+ tr('Codex 与 WorkBuddy 仅按记录中的账号字段分组。Antigravity 仅在日志与索引的时间和用户类型能核对时补记。LM Studio 对缺少逐条时间的会话只计可确定日期的末条输入。','Codex and WorkBuddy use recorded account fields. Additional Antigravity events use a timestamp and user type checked against logs. LM Studio counts only the last dated input when individual times are unavailable.'),
+ tr('模型名称经过归类，可能来自会话设置。无法按每条消息判定实际调用的模型。主题通过本机关键词计算，不代表精确分类。','Model labels are normalized and may reflect settings. They cannot identify the exact model used on every request. Local keyword themes are estimates.'),
+ tr('没有读取浏览器登录凭据、云端账号或其他系统用户的目录。未识别、不可访问和没有可核实日期的内容均不补算。','No browser credentials, cloud accounts or other system profiles were used. Unrecognized, inaccessible and undated records were left out.'),
+ tr('全部来源中，未能解析的行数为 '+fmt(dataset.bad)+'，读取异常为 '+fmt(dataset.errors)+'，目录扫描受阻 '+fmt(dataset.blocked)+' 次。','Across all sources, '+fmt(dataset.bad)+' lines could not be parsed, with '+fmt(dataset.errors)+' read errors and '+fmt(dataset.blocked)+' directory scan failures.'),
+ tr('文件内只有分组统计、绘图代码和字体，没有原话、项目名、账号值或对话标识。隐藏按钮只遮住画面，文件本身未加密。请勿上传或转发。','This file contains aggregates, graphics code and fonts. It omits messages, project names, account values and conversation IDs. Hiding the screen does not encrypt the file. Keep it private.')
+ ];
+ if(unknown)notes.splice(3,0,tr('下列输入缺少可确认的时间，未计入年度总数。','Undated inputs excluded from this year.')+' '+unknown);
+ body+=notes.map(t=>'<p>'+t+'</p>').join('')+'</details></div></section>';
+ $('content').innerHTML=body;
+ $('lead').innerHTML+='<div class="hint">'+tr('从正上方顺时针读十二个月，亮弧越长，当月输入越多。','Read clockwise from the top. Longer arcs mean more inputs that month.')+'</div>';
+ $('lead').innerHTML+='<p class="orbitnote">'+legends[skyState.kind][2+Number(en)]+'</p>';refresh();paint();
+}
+let skyState,orb=$('orb'),ctx=orb.getContext('2d'),yaw=.04,pitch=-.24,sec=0,prev=0,drag=null;
+function refresh(){
+ const node=$('universe');node.width=node.clientWidth;node.height=node.clientHeight;drawStars(node.getContext('2d'),node.width,node.height);
+ $('pause').textContent=paused?tr('▷ 播放','▷ Play'):tr('Ⅱ 暂停','Ⅱ Pause')
+}
+function paint(){ctx.clearRect(0,0,orb.width,orb.height);renderPlanet(ctx,skyState,{x:525,y:430,r:211,seconds:sec,yaw,pitch});constellation(ctx,skyState,525,430,211,sec,views[ix].months)}
+function animate(t){if(!paused&&!document.hidden&&$('screen').hidden&&t-prev>46){sec+=Math.min(.1,(t-prev)/1000);prev=t;paint()}requestAnimationFrame(animate)}
+function sign(){
+ const mode=$('sign').value,custom=mode==='custom';
+ $('alias').hidden=!custom;
+ if(!custom)$('alias').value='';
+ const name=custom?$('alias').value.trim():(mode==='project'?'by KingMen':'');
+ $('byline').textContent=name;$('byline').hidden=!name;
+}
+$('sign').onchange=()=>{sign();if(!$('alias').hidden)$('alias').focus()};
+$('alias').oninput=sign;
+function unsigned(){$('sign').value='none';sign()}
+unsigned();window.addEventListener('pageshow',unsigned);
+$('pause').onclick=()=>{paused=!paused;refresh()};
+orb.onpointerdown=e=>{drag=[e.clientX,e.clientY];orb.setPointerCapture(e.pointerId)};
+orb.onlostpointercapture=orb.onpointercancel=()=>{drag=null};
+orb.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.3,Math.min(1.3,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];paint()}};
+$('scope').onchange=e=>{ix=Number(e.target.value);render();window.scrollTo(0,0)};
+$('content').onclick=e=>{const n=e.target.dataset.ix;if(n!==undefined){ix=Number(n);render();window.scrollTo(0,0)}};
+$('lang').onclick=()=>{en=!en;render()};
+function cover(on){$('screen').hidden=!on;document.body.classList.toggle('covered',on);$(on?'restore':'veil').focus()}
+$('veil').onclick=()=>cover(true);$('restore').onclick=()=>cover(false);
+document.onkeydown=e=>{if(e.key==='Escape'){if($('cards').open)$('cards').close();cover(true)}};
+function forge(v){
+ const peak=v.hours.indexOf(Math.max(...v.hours)),night=v.late/v.n;
+ const palette=night>=.16?3:peak<10?1:peak<17?2:0;
+ const kind=v.span[0]>=21?0:night>=.16?1:v.multi/v.days>=.25?2:v.ret/v.sessions>.15?3:4;
+ const style=Math.min(5,Math.floor(Math.log2(1+v.days/7)))+6*Math.min(4,Math.floor(v.ret/v.sessions*9));
+ const answer=Math.min(11,Math.floor(Math.log2(1+v.n/v.days)*2));
+ return {style,answer,palette,kind,moons:Math.min(5,v.tools.length)};
+}
+const legends=[['长明之星','Steady Light','连续活跃至少三周','Active for at least three weeks straight'],['夜航星海','Night Voyage','凌晨输入占比达到 16%','At least 16% of inputs came before 5 am'],['群星共振','In Concert','至少四分之一的活跃日使用多种工具','Multiple tools on at least a quarter of active days'],['重返星轨','Back in Orbit','跨天续聊的会话超过 15%','Over 15% of chats span multiple days'],['拾光行者','Light Seeker','每一个有记录的日子，都留下了一点光','A little light for each active day'],['星光同行','A Year in Orbit']];
+const verses=[
+ ['把一件事，做成了每天的事。','Day by day, you kept the light on.'],
+ ['万籁俱静的时候，想法醒了。','When the world went quiet, ideas woke up.'],
+ ['一个问题，听见不同的回声。','One question, many voices.'],
+ ['后来，你又回到了那个问题。','Some questions are worth coming back to.'],
+ ['散落的好奇心，连成了一片星空。','Small sparks of curiosity, one sky.'],
+ ['这一年，你和 AI 一起做了什么？','What did you build with AI?']
+];
+function surface(c,state,x,y,r,t,months){
+ const P=palettes[state.palette],k=state.kind;
+ if(k===5)return;
+ c.save();c.translate(x,y);c.scale(r,r);
+ c.save();c.beginPath();c.arc(0,0,.985,0,Math.PI*2);c.clip();
+ c.globalCompositeOperation='lighter';
+ c.rotate([-.36,.58,-.8,.1,-.55][k]+.09*Math.sin(t*.18));
+ const glow=c.createLinearGradient(-1,0,1,.5);
+ glow.addColorStop(0,P[1]+'08');glow.addColorStop(.38,P[3][2]+'65');glow.addColorStop(.7,P[2]+'44');glow.addColorStop(1,P[1]+'06');
+ c.strokeStyle=glow;
+ for(let j=0;j<32;j++){
+  const z=j/31-.5;
+  c.beginPath();c.lineWidth=j%8===0?.009:.003;
+  for(let i=0;i<=90;i++){
+   const a=i/45-1,b=a*3+t*.16;
+   let X=a,Y=z*1.8+.14*Math.cos(b+z*3);
+   if(k===1)Y=.22*Math.sin(b*2+z)+z*.62+.21*a;
+   if(k===2){X=(.22+j*.026)*Math.cos(a*3.15);Y=(.22+j*.026)*Math.sin(a*3.15)*.62}
+   if(k===3){X=.42*Math.cos(a*4+z*2+t*.1)+z;Y=a}
+   if(k===4)Y=z*1.45+.28*Math.sin(b+z*5)*Math.cos(b*.7);
+   c.lineTo(X,Y)
+  }
+  c.stroke()
+ }
+ c.restore();
+ const maxMonth=months?Math.max(1,...months):1;
+ for(let i=0;i<12;i++){
+  const a=-Math.PI/2+i*Math.PI/6,ratio=months?Math.sqrt(months[i]/maxMonth):.52;
+  c.beginPath();c.arc(0,0,1.33,a+.025,a+.498);
+  c.strokeStyle=P[1]+'35';c.lineWidth=.005;c.stroke();
+  if(ratio){c.beginPath();c.arc(0,0,1.33,a+.025,a+.025+.47*ratio);
+   c.strokeStyle=i%3?P[2]+'99':P[1]+'da';c.lineWidth=.009;c.stroke()}
+  c.beginPath();c.arc(Math.cos(a)*1.33,Math.sin(a)*1.33,i%3?.009:.019,0,Math.PI*2);c.fillStyle=P[1];c.fill()
+ }
+ c.restore()
+}
+function constellation(c,state,x,y,r,t,months){
+ surface(c,state,x,y,r,t,months);
+ const P=palettes[state.palette];
+ c.save();c.translate(x,y);c.rotate(-.29+state.style*.018);
+ for(let j=0;j<state.moons;j++){
+ const a=j*2.4+.35+t*.055,R=r*(1.62+.07*j);
+ c.beginPath();c.ellipse(0,0,R,R*.63,0,0,Math.PI*2);
+ c.lineWidth=.004*r;c.strokeStyle=P[1]+'35';c.stroke();
+ const X=R*Math.cos(a),Y=R*.63*Math.sin(a);
+ flare(c,X,Y,r*.14,r*.14,P[2],.85);star(c,X,Y,r*.03,P[1]);
+ }
+ c.restore();
+}
+const dims=[[1600,900],[1080,1080],[1242,1656],[1080,1920]];
+const fields=[['days','活跃天数','Active days'],['sessions','对话次数','Chats'],['n','用户输入','Inputs'],['streak','连续天数纪录','Best streak'],['ret','跨天续聊','Revisited chats'],['multi','多工具活跃日','Multi-tool days'],['tools','工具种类','Tools'],['late','凌晨输入','Late inputs']];
+function projectCard(v,ids,english){
+ return fields.filter(([k])=>ids.includes(k)).slice(0,3).map(([k,a,b])=>{
+ const n=k==='streak'?v.span[0]:k==='tools'?v.tools.length:v[k];
+ if(!Number.isSafeInteger(n)||n<0)throw Error('metric');
+ return [english?b:a,n.toLocaleString('en-US')];
+ });
+}
+function drawCard(canvas,f,rows,english,credit,state={palette:0,answer:1,style:0,moons:0,kind:5}){
+ const P=palettes[state.palette];
+ const [w,h]=dims[f],wide=f===0,sq=f===1;
+ canvas.width=w;canvas.height=h;
+ const c=canvas.getContext('2d'),x=w*(wide?.065:.5),align=wide?'left':'center';
+ c.fillStyle='#050818';c.fillRect(0,0,w,h);
+ const cx=w*(wide?.732:.5),cy=h*(wide?.49:sq?.46:.44);
+ flare(c,cx,cy,w*.68,h*.65,P[3][3],.24);drawStars(c,w,h);
+ const radius=wide?161:w*(sq?.155:.20);
+ renderPlanet(c,state,{x:cx,y:cy,r:radius,pitch:-.25,yaw:.06,seconds:1});constellation(c,state,cx,cy,radius,1);
+ c.strokeStyle=P[1]+'42';c.lineWidth=1.5;c.strokeRect(w*.027,h*.028,w*.946,h*.944);
+ for(const u of [.027,.973])for(const v of [.028,.972])star(c,u*w,v*h,w*.007,P[1]);
+ function line(t,X,Y,size,color,font='Arial',a=align,limit=w*.86){
+ c.textAlign=a;c.textBaseline='middle';c.fillStyle=color;c.font=size+'px '+font+', "Microsoft YaHei", sans-serif';c.fillText(t,X,Y,limit)}
+ const y=wide?309:h*(sq?.154:.148);
+ line('2 0 2 6     /     M Y   A I   Y E A R',x,y-(wide?116:w*.084),w*(wide?.014:.022),'#9adfff');
+ const g=c.createLinearGradient(w*.08,0,w*(wide?.45:.92),0);['#ffffff',P[1],P[2]].forEach((v,i)=>g.addColorStop(i/2,v));
+ line(legends[state.kind][+english],x,y,wide?138:w*.115,g,english?'Script, Georgia':'OrbitBrush, SimSun',align,w*(wide?.405:.82));
+ const base=wide?555:h*(sq?.795:.732),gap=wide?217:w*.269;
+ rows.forEach(([name,num],i)=>{
+ const xx=wide?x+i*gap:x+(i-(rows.length-1)/2)*gap;
+ line(num,xx,base,wide?66:w*.065,P[1],'Roman, Georgia',''+align,gap*.89);
+ line(name,xx,base+(wide?65:w*.069),wide?24:w*.026,'#aebfdf','Arial',align,gap*.95)
+ });
+ line(verses[state.kind][+english],x,wide?773:h*(sq?.939:.838),wide?28:w*.03,'#c7cef1','Georgia');
+ if(credit)line('AI ATLAS  ·  KingMen',w*.93,h*(f===3?.885:.05),w*.015,'#8897b4','Georgia','right')
+}
+function updateCard(){
+ const inputs=[...$('choices').querySelectorAll('input')],ids=inputs.filter(a=>a.checked).map(a=>a.value);
+ inputs.forEach(a=>a.disabled=ids.length>=3&&!a.checked);
+ const f=+$('layout').value,rows=projectCard(views[ix],ids,en);
+ drawCard($('card'),f,rows,en,$('maker').checked,$('personalplanet').checked?forge(views[ix]):undefined);
+ $('summarycard').textContent=dims[f].join(' × ')+'  ·  '+(rows.map(r=>r.join(' ')).join('  /  ')||tr('无数字','No counts'))+($('personalplanet').checked?' · '+legends[forge(views[ix]).kind][+en]:'')+($('maker').checked?' · KingMen':'');
+}
+$('makecard').onclick=()=>{
+ $('layout').value='0';$('maker').checked=false;$('personalplanet').checked=false;
+ $('personaltext').textContent=tr('使用专属星球与称号（会透露部分习惯）','Include planet and title (reveals patterns)');
+ $('choices').innerHTML=fields.map(([k,a,b])=>'<label><input type="checkbox" value="'+k+'">'+(en?b:a)+'</label>').join('');
+ $('tipcard').textContent=tr('仅使用当前范围的勾选项，最多三项。数字为精确值，公开前请核对。不会带入昵称、账号、模型、日期或链接。','Choose up to three exact counts from this view. Check before sharing. No names, accounts, models, dates or links.');
+ $('authorcard').textContent=tr('显示项目署名','Project credit');
+ $('savecard').textContent=tr('另存为 PNG','Save PNG as…');
+ $('closecard').textContent=tr('关闭','Close');
+ $('messagecard').textContent='';
+ $('cards').showModal();updateCard();Promise.all(['OrbitBrush','Script','Roman'].map(f=>document.fonts.load('60px '+f))).then(()=>{if($('cards').open)updateCard()})
+};
+$('cards').onchange=updateCard;
+$('closecard').onclick=()=>$('cards').close();
+$('cards').onclose=()=>{$('card').width=1;$('choices').textContent='';$('summarycard').textContent=''};
+$('savecard').onclick=async()=>{
+ const msg=$('messagecard');
+ if(!window.showSaveFilePicker){msg.textContent=tr('请用桌面版 Edge 或 Chrome 打开，另存至非 C 盘。','Open in desktop Edge or Chrome to save outside C.');return}
+ try{
+ const canvas=$('card'),file=await window.showSaveFilePicker({suggestedName:'Orbit-2026-'+canvas.width+'x'+canvas.height+'.png',types:[{description:'PNG',accept:{'image/png':['.png']}}]});
+ const blob=await new Promise(done=>canvas.toBlob(done,'image/png'));if(!blob)throw Error();
+ const stream=await file.createWritable();await stream.write(blob);await stream.close();msg.textContent=tr('已保存到本机','Saved locally')
+ }catch(e){msg.textContent=e.name==='AbortError'?'':tr('保存失败，请重新选择位置','Could not save. Choose another folder.')}
+};
+window.addEventListener('resize',refresh);render();requestAnimationFrame(animate);
+})();
+</script></body></html>

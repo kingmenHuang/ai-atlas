@@ -1,5 +1,7 @@
 # AI ATLAS · Your year with AI
 
+[Copy a prompt](PROMPT.md) · [AI Atlas skill](SKILL.md) · Windows + Python 3.11+. The website only copies instructions. Local processing uses known tool stores, with optional JSON exports. Never submit reports or chats.
+
 **[Make a planet](https://kingmenhuang.github.io/ai-atlas/en.html)** · [中文](README.md) · [Open a friend's planet](https://kingmenhuang.github.io/ai-atlas/en.html#v1-b310)
 
 [![A luminous blue planet with violet orbital rings. AI ATLAS.](assets/cover-en.jpg)](https://kingmenhuang.github.io/ai-atlas/en.html)

@@ -25,12 +25,12 @@
     <meta property="og:image:alt" content="AI ATLAS 2026，青紫色粒子环绕的星球" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/AtlasSong.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="atlas.css?v=credits1" />
+    <link rel="stylesheet" href="atlas.css?v=prompt1" />
     <script defer src="presets.js"></script>
     <script defer src="render.js"></script>
     <script defer src="assets/qrcode.js"></script>
     <script defer src="poster.js?v=credits1"></script>
-    <script defer src="studio.js?v=credits1"></script>
+    <script defer src="studio.js?v=prompt1"></script>
   </head>
   <body>
     <main>
@@ -97,10 +97,19 @@
         </div>
       </section>
       <footer>
-        <div>我的 AI 星图 <span>✦</span> 2026</div>
+        <button id="prompt" aria-haspopup="dialog">一键复制年报提示词 <span>⧉</span></button>
         <button id="privacy">隐私与开源</button>
       </footer>
     </main>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <button class="close" aria-label="关闭">×</button>
+      <div class="key">AI ATLAS　/　LOCAL</div>
+      <h2 id="guideTitle">生成我的真实年报</h2>
+      <p id="copyStatus" role="status"></p>
+      <textarea id="promptText" readonly rows="6" aria-label="年报提示词">请使用 https://github.com/kingmenHuang/ai-atlas 的 SKILL.md 和本地引擎，在 Windows 本机从当前用户已知 AI 工具目录生成 2026 多账号离线星球年报，输出到非系统盘的私有目录，禁止把记录、统计或报告交给模型、联网传输或提交到仓库，只告诉我执行状态和本地打开位置。</textarea>
+      <p>粘贴给能执行本地命令的 AI 助手。需要 Windows、Python 3.11+ 和非系统盘。请勿在聊天中上传记录。</p>
+      <a href="https://github.com/kingmenHuang/ai-atlas/blob/main/SKILL.md" target="_blank" rel="noreferrer">查看执行规范 ↗</a>
+    </dialog>
     <dialog id="info" aria-labelledby="infoTitle">
       <button class="close" aria-label="关闭说明">×</button>
       <div class="key">AI ATLAS　/　2026</div>

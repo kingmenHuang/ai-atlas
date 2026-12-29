@@ -28,12 +28,12 @@
     <meta property="og:image:alt" content="AI ATLAS 2026, a planet with luminous cyan and violet rings" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/AtlasRoman.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="atlas.css?v=credits1" />
+    <link rel="stylesheet" href="atlas.css?v=prompt1" />
     <script defer src="presets.js"></script>
     <script defer src="render.js"></script>
     <script defer src="assets/qrcode.js"></script>
     <script defer src="poster.js?v=credits1"></script>
-    <script defer src="studio.js?v=credits1"></script>
+    <script defer src="studio.js?v=prompt1"></script>
   </head>
   <body>
     <main>
@@ -99,10 +99,19 @@
         </div>
       </section>
       <footer>
-        <div>My AI Atlas <span>✦</span> 2026</div>
+        <button id="prompt" aria-haspopup="dialog">Copy report prompt <span>⧉</span></button>
         <button id="privacy">Privacy & credits</button>
       </footer>
     </main>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <button class="close" aria-label="Close">×</button>
+      <div class="key">AI ATLAS　/　LOCAL</div>
+      <h2 id="guideTitle">Your private AI year</h2>
+      <p id="copyStatus" role="status"></p>
+      <textarea id="promptText" readonly rows="6" aria-label="Prompt">Use SKILL.md and the local engine at https://github.com/kingmenHuang/ai-atlas on Windows to build my offline 2026 multi-account AI planet report from known AI tool folders in my current profile, save it privately outside the system drive, keep all records, statistics and reports off the network, out of model context and out of Git, and return only status and the local opening location.</textarea>
+      <p>Paste into an assistant with local shell access. Windows and Python 3.11+ required. Keep your files on your device.</p>
+      <a href="https://github.com/kingmenHuang/ai-atlas/blob/main/SKILL.md" target="_blank" rel="noreferrer">Review the skill ↗</a>
+    </dialog>
     <dialog id="info" aria-labelledby="infoTitle">
       <button class="close" aria-label="Close">×</button>
       <div class="key">AI ATLAS　/　2026</div>

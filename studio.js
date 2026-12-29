@@ -231,7 +231,21 @@
     refresh();
   };
   $("#learn").onclick = $("#privacy").onclick = () => info.showModal();
-  for (const d of [share, info]) {
+  const guide = $("#guide");
+  $("#prompt").onclick = async () => {
+    const field = $("#promptText");
+    guide.showModal();
+    $("#copyStatus").textContent = "";
+    try {
+      await navigator.clipboard.writeText(field.value);
+      $("#copyStatus").textContent = en ? "Copied. Paste into your local AI assistant." : "已复制，请粘贴到本机 AI 助手。";
+    } catch {
+      field.focus();
+      field.select();
+      $("#copyStatus").textContent = en ? "Copy the selected text manually." : "请手动复制已选中的提示词。";
+    }
+  };
+  for (const d of [share, info, guide]) {
     d.querySelector(".close").onclick = () => d.close();
     d.addEventListener("click", (e) => {
       if (e.target === d) {

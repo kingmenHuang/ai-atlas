@@ -671,6 +671,8 @@ dialog a {
 #info .primary {
   width: auto;
 }
+#prompt { color:var(--tone); font-size:13px; padding:9px 0; }
+#promptText { width:100%; resize:vertical; font:14px/1.6 system-ui; background:#070c1e; color:#dceaff; border:1px solid #92cbff55; border-radius:12px; padding:12px; }
 #share {
   width: min(900px, 95vw);
 }
