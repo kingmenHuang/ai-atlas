@@ -1,0 +1,37 @@
+name: Windows portable
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build with pinned public dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -Type Directory cache
+          Invoke-WebRequest https://www.python.org/ftp/python/3.14.4/python-3.14.4-embed-amd64.zip -OutFile cache/embed9.zip
+          $lock = Get-Content wheels.lock -Raw | ConvertFrom-Json
+          foreach ($key in 'cpython-314','protobuf') { Invoke-WebRequest $lock.$key[0] -OutFile "cache/$key.whl" }
+          python -I -B build_portable.py cache "$env:RUNNER_TEMP/atlas"
+          if ($LASTEXITCODE) { throw 'Build failed' }
+          python -I -B tests/portable_smoke.py "$env:RUNNER_TEMP/atlas"
+          if ($LASTEXITCODE) { throw 'Fixture failed' }
+      - name: Publish only the ZIP and its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          Push-Location "$env:RUNNER_TEMP/atlas"
+          $zip = 'AI-Atlas-Windows-x64.zip'
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  $zip" | Set-Content SHA256.txt -Encoding ascii
+          gh release create v2026.1.0 $zip SHA256.txt --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "AI Atlas 2026 · Windows x64" --notes "Windows x64 · unsigned / 未签名。Extract fully to a private, unsynced non-system drive outside C. 完整解压至非 C、非系统盘的本地私有目录。Verify SHA256.txt before opening AI Atlas.exe. Keep the HTML private. macOS is in development."
