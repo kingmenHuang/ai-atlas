@@ -1,6 +1,8 @@
 # AI ATLAS · 我的 AI 星图
 
-[复制年报提示词](PROMPT.md) · [查看 Skill](SKILL.md) · 需要 Windows 和 Python 3.11+。网页只复制指令，本机引擎按已知工具目录读取，可另指定 JSON 导出。请勿提交报告或对话。
+首次运行先下载并校验依赖，再本地分析。分享卡可勾选全部工具和可识别模型名称，多页请逐页保存。
+
+[复制年报提示词](PROMPT.md) · [查看 Skill](SKILL.md) · 需要 Windows x64 · Git · CPython 3.11–3.15。网页只复制指令，本机引擎按已知工具目录读取，可另指定 JSON 导出。请勿提交报告或对话。
 
 **[English documentation](README.en.md) · [English app](https://kingmenhuang.github.io/ai-atlas/en.html)**
 

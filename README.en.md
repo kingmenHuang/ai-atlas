@@ -1,6 +1,8 @@
 # AI ATLAS · Your year with AI
 
-[Copy a prompt](PROMPT.md) · [AI Atlas skill](SKILL.md) · Windows + Python 3.11+. The website only copies instructions. Local processing uses known tool stores, with optional JSON exports. Never submit reports or chats.
+First run downloads pinned wheels before local analysis. In Share, opt in to all recognized tool and model names and save each page separately.
+
+[Copy a prompt](PROMPT.md) · [AI Atlas skill](SKILL.md) · Windows x64 · Git · CPython 3.11–3.15. The website only copies instructions. Local processing uses known tool stores, with optional JSON exports. Never submit reports or chats.
 
 **[Make a planet](https://kingmenhuang.github.io/ai-atlas/en.html)** · [中文](README.md) · [Open a friend's planet](https://kingmenhuang.github.io/ai-atlas/en.html#v1-b310)
 
