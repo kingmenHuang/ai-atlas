@@ -10,7 +10,7 @@ python3 -m PyInstaller --noconfirm --windowed --onedir --target-arch "$arch" \
   --add-data 'engine/frame.html:engine' --add-data 'render.js:.' \
   --add-data 'presets.js:.' --add-data 'assets:assets' --add-data 'LICENSE:.' mac_atlas.py
 app='dist/AI Atlas.app'
-lipo -verify_arch "$arch" "$app/Contents/MacOS/AI Atlas"
+lipo "$app/Contents/MacOS/AI Atlas" -verify_arch "$arch"
 codesign --verify --deep --strict "$app"
 python3 -I -B tests/portable_smoke.py dist
 ditto -c -k --keepParent "$app" "AI-Atlas-$arch.zip"
