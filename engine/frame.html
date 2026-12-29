@@ -49,7 +49,7 @@ details{margin-top:22px;border-block:1px solid var(--line);padding:16px 0}summar
 <footer><span>AI ATLAS &nbsp; / &nbsp; 2026</span><span id="stamp"></span></footer>
 </main><dialog id="cards"><div class="row"><b>2026　/　AI ATLAS</b><button id="closecard">关闭</button></div>
 <div class="cardgrid"><canvas id="card"></canvas><div><select id="layout" aria-label="Format"><option value="0">X / Twitter · 16∶9</option><option value="1">朋友圈 / Moments · 1∶1</option><option value="2">小红书 / RedNote · 3∶4</option><option value="3">抖音 / Douyin · 9∶16</option></select>
-<label><input type="checkbox" id="personalplanet"><span id="personaltext"></span></label><p id="tipcard"></p><div id="choices"></div><label><input type="checkbox" id="maker"><span id="authorcard"></span></label><p id="summarycard"></p>
+<label><input type="checkbox" id="personalplanet"><span id="personaltext"></span></label><p id="tipcard"></p><div id="choices"></div><label><input type="checkbox" id="inventory"><span id="inventorytext"></span></label><select id="sheet" hidden></select><p id="inventorynote"></p><label><input type="checkbox" id="maker"><span id="authorcard"></span></label><p id="summarycard"></p>
 <button id="savecard"></button> <small> 请保存至 E 盘 / Save to E</small><p role="status" id="messagecard"></p></div></div></dialog><div id="screen" hidden><div class="tag">AI ATLAS &nbsp; ✦ &nbsp; PRIVATE</div><button id="restore"></button></div>
 <script>
 (()=>{"use strict";
@@ -261,18 +261,63 @@ function drawCard(canvas,f,rows,english,credit,state={palette:0,answer:1,style:0
  line(verses[state.kind][+english],x,wide?773:h*(sq?.939:.838),wide?28:w*.03,'#c7cef1','Georgia');
  if(credit)line('AI ATLAS  ·  KingMen',w*.93,h*(f===3?.885:.05),w*.015,'#8897b4','Georgia','right')
 }
+
+function inventoryPages(ctx,v,f,english){
+ const [w,h]=dims[f],size=f===0?26:25,lines=[];
+ ctx.font=size+'px Arial, "Microsoft YaHei", sans-serif';
+ for(const [title,values] of [[english?'TOOLS':'工具',v.tools],[english?'MODELS':'模型',v.models]]){
+  let row='';
+  const labels=values.map(([name])=>name).sort();
+  if(!labels.length)labels.push(english?'No verified labels':'无可验证标签');
+  for(const name of labels){
+   const next=row?row+'   ·   '+name:name;
+   if(row&&ctx.measureText(next).width>w*.705){lines.push([title,row]);row=name}
+   else row=next;
+  }
+  lines.push([title,row]);
+ }
+ const count=Math.floor(h*.225/(size*1.42)),pages=[];
+ while(lines.length)pages.push(lines.splice(0,count));
+ return pages;
+}
+function addInventory(canvas,v,f,english){
+ const ctx=canvas.getContext('2d'),{width:w,height:h}=canvas;
+ const pages=inventoryPages(ctx,v,f,english),sel=$('sheet');
+ const index=Math.min(+sel.value||0,pages.length-1);
+ sel.innerHTML=pages.map((_,i)=>'<option value="'+i+'">'+(english?'Page ':'第 ')+(i+1)+' / '+pages.length+'</option>').join('');
+ sel.value=String(index);sel.hidden=pages.length===1;
+ const copy=document.createElement('canvas');copy.width=w;copy.height=h;
+ copy.getContext('2d').drawImage(canvas,0,0);
+ ctx.fillStyle='#050818';ctx.fillRect(0,0,w,h);drawStars(ctx,w,h);
+ ctx.drawImage(copy,w*.14,0,w*.72,h*.72);
+ ctx.textBaseline='middle';ctx.textAlign='left';
+ const rows=pages[index],step=Math.min(48,h*.225/rows.length);
+ rows.forEach(([title,value],i)=>{
+  const y=h*.843+(i-(rows.length-1)/2)*step;
+  ctx.fillStyle='#90e6ff';ctx.font='bold 20px Arial, "Microsoft YaHei", sans-serif';
+  ctx.fillText(title,w*.06,y,w*.11);
+  ctx.fillStyle='#f1ecff';ctx.font=(f===0?26:25)+'px Arial, "Microsoft YaHei", sans-serif';
+  ctx.fillText(value,w*.195,y,w*.72);
+ });
+ if(pages.length>1){ctx.fillStyle='#90e6ff';ctx.font='18px Arial';ctx.fillText((index+1)+' / '+pages.length,w*.89,h*.978)}
+}
 function updateCard(){
  const inputs=[...$('choices').querySelectorAll('input')],ids=inputs.filter(a=>a.checked).map(a=>a.value);
  inputs.forEach(a=>a.disabled=ids.length>=3&&!a.checked);
  const f=+$('layout').value,rows=projectCard(views[ix],ids,en);
  drawCard($('card'),f,rows,en,$('maker').checked,$('personalplanet').checked?forge(views[ix]):undefined);
+ $('sheet').hidden=true;
+ if($('inventory').checked)addInventory($('card'),views[ix],f,en);
  $('summarycard').textContent=dims[f].join(' × ')+'  ·  '+(rows.map(r=>r.join(' ')).join('  /  ')||tr('无数字','No counts'))+($('personalplanet').checked?' · '+legends[forge(views[ix]).kind][+en]:'')+($('maker').checked?' · KingMen':'');
 }
 $('makecard').onclick=()=>{
  $('layout').value='0';$('maker').checked=false;$('personalplanet').checked=false;
  $('personaltext').textContent=tr('使用专属星球与称号（会透露部分习惯）','Include planet and title (reveals patterns)');
  $('choices').innerHTML=fields.map(([k,a,b])=>'<label><input type="checkbox" value="'+k+'">'+(en?b:a)+'</label>').join('');
- $('tipcard').textContent=tr('仅使用当前范围的勾选项，最多三项。数字为精确值，公开前请核对。不会带入昵称、账号、模型、日期或链接。','Choose up to three exact counts from this view. Check before sharing. No names, accounts, models, dates or links.');
+ $('inventory').checked=false;$('sheet').value='0';
+ $('inventorytext').textContent=tr('列出所有工具和可识别模型','List all tools and recognized models');
+ $('inventorynote').textContent=tr('会公开当前范围的名称。多页请逐页保存。','Reveals labels in this view. Save each page separately.');
+ $('tipcard').textContent=tr('最多选三项精确数字。工具种类仅显示数量，名称可单独勾选。','Choose up to three counts. Tool and model names are optional.');
  $('authorcard').textContent=tr('显示项目署名','Project credit');
  $('savecard').textContent=tr('另存为 PNG','Save PNG as…');
  $('closecard').textContent=tr('关闭','Close');
@@ -286,7 +331,7 @@ $('savecard').onclick=async()=>{
  const msg=$('messagecard');
  if(!window.showSaveFilePicker){msg.textContent=tr('请用桌面版 Edge 或 Chrome 打开，另存至非 C 盘。','Open in desktop Edge or Chrome to save outside C.');return}
  try{
- const canvas=$('card'),file=await window.showSaveFilePicker({suggestedName:'Orbit-2026-'+canvas.width+'x'+canvas.height+'.png',types:[{description:'PNG',accept:{'image/png':['.png']}}]});
+ const canvas=$('card'),file=await window.showSaveFilePicker({suggestedName:'Orbit-2026-'+canvas.width+'x'+canvas.height+($('sheet').hidden?'':'-p'+(1+Number($('sheet').value)))+'.png',types:[{description:'PNG',accept:{'image/png':['.png']}}]});
  const blob=await new Promise(done=>canvas.toBlob(done,'image/png'));if(!blob)throw Error();
  const stream=await file.createWritable();await stream.write(blob);await stream.close();msg.textContent=tr('已保存到本机','Saved locally')
  }catch(e){msg.textContent=e.name==='AbortError'?'':tr('保存失败，请重新选择位置','Could not save. Choose another folder.')}

@@ -1,0 +1,26 @@
+{
+  "cpython-311": [
+    "https://files.pythonhosted.org/packages/c7/a7/2241e710c32cac8ff301fb7b682d37a8cc9fdf909c15c605d5108217a4eb/zstandard-0.26.0-cp311-cp311-win_amd64.whl",
+    "22edd4515816488af7e003d3e721d594a32432b11ee2fa3f5b97ad3e60a352e9"
+  ],
+  "cpython-312": [
+    "https://files.pythonhosted.org/packages/64/ad/2984cd6fcb24fedfe84e6180c775b4021d4dc3fec2b046aeb648211ee09d/zstandard-0.26.0-cp312-cp312-win_amd64.whl",
+    "9e8bab3f46895deceff6f1476d06023c691ba4915d3b40f593a93af30621212a"
+  ],
+  "cpython-313": [
+    "https://files.pythonhosted.org/packages/54/b8/28fe13779bc242a9b34a3014eb46c4d5ff475ca2c68dcf9e1959f4b60693/zstandard-0.26.0-cp313-cp313-win_amd64.whl",
+    "48e60b83d172f2f47223d906937d8a82e59c03cee79edea749e2cd90cb679f9d"
+  ],
+  "cpython-314": [
+    "https://files.pythonhosted.org/packages/d2/44/bccca4a906866d880cb4adb0b5e7c1c3e40bf20a217138563f76a4b9455c/zstandard-0.26.0-cp314-cp314-win_amd64.whl",
+    "df8111f0f6c215fd9adc7dca90249d72a6e01d34b190f0ee0f49d04cdab23e8e"
+  ],
+  "cpython-315": [
+    "https://files.pythonhosted.org/packages/8c/28/5a80cc4ae14bf2e6cb7dff4a246e1d14c73f17737b535535310519ee44db/zstandard-0.26.0-cp315-cp315-win_amd64.whl",
+    "db06874cd71ca851e8f5b2dea1d56ee51662b4e192ebe31f0455dee564018ef7"
+  ],
+  "protobuf": [
+    "https://files.pythonhosted.org/packages/57/bf/2086963c69bdac3d7cff1cc7ff79b8ce5ea0bec6797a017e1be338a46248/protobuf-6.33.5-py3-none-any.whl",
+    "69915a973dd0f60f31a08b8318b73eab2bd6a392c79184b3612226b0a3f8ec02"
+  ]
+}
