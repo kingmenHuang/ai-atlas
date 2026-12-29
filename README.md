@@ -1,5 +1,9 @@
 # AI ATLAS · 我的 AI 星图
 
+[Windows x64 ZIP](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/AI-Atlas-Windows-x64.zip) · [SHA-256](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/SHA256.txt) · [构建与验证](BUILD.md)
+
+便携版未签名，无需 Git 或 Python。解压至非 C、非系统盘的私有非同步目录。macOS 双架构预览正在开发。下方环境要求仅适用于提示词流程。
+
 首次运行先下载并校验依赖，再本地分析。分享卡可勾选全部工具和可识别模型名称，多页请逐页保存。
 
 [复制年报提示词](PROMPT.md) · [查看 Skill](SKILL.md) · 需要 Windows x64 · Git · CPython 3.11–3.15。网页只复制指令，本机引擎按已知工具目录读取，可另指定 JSON 导出。请勿提交报告或对话。

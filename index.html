@@ -25,12 +25,12 @@
     <meta property="og:image:alt" content="AI ATLAS 2026，青紫色粒子环绕的星球" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/AtlasSong.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="atlas.css?v=prompt1" />
+    <link rel="stylesheet" href="atlas.css?v=release12" />
     <script defer src="presets.js"></script>
     <script defer src="render.js"></script>
     <script defer src="assets/qrcode.js"></script>
     <script defer src="poster.js?v=credits1"></script>
-    <script defer src="studio.js?v=prompt1"></script>
+    <script defer src="studio.js?v=release12"></script>
   </head>
   <body>
     <main>
@@ -97,10 +97,21 @@
         </div>
       </section>
       <footer>
-        <button id="prompt" aria-haspopup="dialog">一键复制年报提示词 <span>⧉</span></button>
+        <button id="download" aria-haspopup="dialog">↓ Windows 下载</button>
+        <button id="prompt" aria-haspopup="dialog">复制提示词 <span>⧉</span></button>
         <button id="privacy">隐私与开源</button>
       </footer>
     </main>
+    <dialog id="portable" aria-labelledby="portableTitle">
+      <button class="close" aria-label="关闭">×</button>
+      <div class="key">AI ATLAS　/　WINDOWS x64</div>
+      <h2 id="portableTitle">在本机生成你的星球</h2>
+      <p>无需安装 Python 或 Git。请完整解压到非 C、非系统盘的私有目录，避开云同步文件夹，然后双击 AI Atlas.exe。</p>
+      <p>此版未签名。请先核对 SHA-256，保留系统安全防护。完整年报仅供本人查看。</p>
+      <a class="getZip" href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/AI-Atlas-Windows-x64.zip">↓ 下载便携版 · v2026.1.0</a>
+      <p><a href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/SHA256.txt">SHA256.txt</a>　<a href="https://github.com/kingmenHuang/ai-atlas/blob/main/BUILD.md">查看构建流程</a></p>
+      <hr><p>macOS · Apple Silicon 和 Intel 版开发中</p>
+    </dialog>
     <dialog id="guide" aria-labelledby="guideTitle">
       <button class="close" aria-label="关闭">×</button>
       <div class="key">AI ATLAS　/　LOCAL</div>

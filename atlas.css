@@ -1078,3 +1078,7 @@ html:lang(en) .sharetools .row > * {
     display: none;
   }
 }
+
+#download {color:#a0ecff;font-weight:600;padding:8px 0}
+#portable .getZip {display:inline-block;padding:12px 20px;background:linear-gradient(110deg,#9ceaff,#d4bbff);color:#101539;text-decoration:none;border-radius:24px;font-weight:600}
+@media(max-width:420px){footer #prompt,footer #privacy,footer #download{font-size:11px;letter-spacing:0}}

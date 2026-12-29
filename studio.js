@@ -231,6 +231,8 @@
     refresh();
   };
   $("#learn").onclick = $("#privacy").onclick = () => info.showModal();
+  const portable = $("#portable");
+  $("#download").onclick = () => portable.showModal();
   const guide = $("#guide");
   $("#prompt").onclick = async () => {
     const field = $("#promptText");
@@ -245,7 +247,7 @@
       $("#copyStatus").textContent = en ? "Copy the selected text manually." : "请手动复制已选中的提示词。";
     }
   };
-  for (const d of [share, info, guide]) {
+  for (const d of [share, info, guide, portable]) {
     d.querySelector(".close").onclick = () => d.close();
     d.addEventListener("click", (e) => {
       if (e.target === d) {

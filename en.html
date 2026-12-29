@@ -28,12 +28,12 @@
     <meta property="og:image:alt" content="AI ATLAS 2026, a planet with luminous cyan and violet rings" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/AtlasRoman.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="atlas.css?v=prompt1" />
+    <link rel="stylesheet" href="atlas.css?v=release12" />
     <script defer src="presets.js"></script>
     <script defer src="render.js"></script>
     <script defer src="assets/qrcode.js"></script>
     <script defer src="poster.js?v=credits1"></script>
-    <script defer src="studio.js?v=prompt1"></script>
+    <script defer src="studio.js?v=release12"></script>
   </head>
   <body>
     <main>
@@ -99,10 +99,21 @@
         </div>
       </section>
       <footer>
-        <button id="prompt" aria-haspopup="dialog">Copy report prompt <span>⧉</span></button>
+        <button id="download" aria-haspopup="dialog">↓ Windows</button>
+        <button id="prompt" aria-haspopup="dialog">Copy prompt <span>⧉</span></button>
         <button id="privacy">Privacy & credits</button>
       </footer>
     </main>
+    <dialog id="portable" aria-labelledby="portableTitle">
+      <button class="close" aria-label="Close">×</button>
+      <div class="key">AI ATLAS　/　WINDOWS x64</div>
+      <h2 id="portableTitle">Create your planet offline</h2>
+      <p>No Python or Git needed. Extract fully to a private, unsynced local drive outside C and the system drive. Open AI Atlas.exe.</p>
+      <p>Unsigned build. Verify SHA-256 first and keep system protections on. Keep the HTML report private.</p>
+      <a class="getZip" href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/AI-Atlas-Windows-x64.zip">↓ Download ZIP · v2026.1.0</a>
+      <p><a href="https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/SHA256.txt">SHA256.txt</a>　<a href="https://github.com/kingmenHuang/ai-atlas/blob/main/BUILD.md">Review build</a></p>
+      <hr><p>macOS · Apple Silicon and Intel in development</p>
+    </dialog>
     <dialog id="guide" aria-labelledby="guideTitle">
       <button class="close" aria-label="Close">×</button>
       <div class="key">AI ATLAS　/　LOCAL</div>

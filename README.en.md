@@ -1,5 +1,9 @@
 # AI ATLAS · Your year with AI
 
+[Windows x64 ZIP](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/AI-Atlas-Windows-x64.zip) · [SHA-256](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/SHA256.txt) · [Build and verify](BUILD.md)
+
+Unsigned portable build. Extract to a private unsynced non-system drive outside C. Mac builds are experimental. Git and Python are needed only for the prompt flow.
+
 First run downloads pinned wheels before local analysis. In Share, opt in to all recognized tool and model names and save each page separately.
 
 [Copy a prompt](PROMPT.md) · [AI Atlas skill](SKILL.md) · Windows x64 · Git · CPython 3.11–3.15. The website only copies instructions. Local processing uses known tool stores, with optional JSON exports. Never submit reports or chats.
