@@ -24,7 +24,7 @@ function stampQR(ctx, url, x, y, span) {
     for (let j = 0; j < n; j++)
       if (q.isDark(i, j)) ctx.fillRect(x + (j + 4) * unit, y + (i + 4) * unit, unit, unit);
 }
-function compose(canvas, state, format = 0, page = 0, qr = true, seconds = null, cover = false) {
+function compose(canvas, state, format = 0, page = 0, qr = true, seconds = null, cover = false, signature = "") {
   const moving = seconds !== null,
     t = seconds ?? 0;
   const [w, h] = moving ? [720, 1280] : sizes[format],
@@ -80,8 +80,15 @@ function compose(canvas, state, format = 0, page = 0, qr = true, seconds = null,
     ink = inkFamily(state);
   const dim = "#b9c7e7";
   const dy = wide ? h * 0.1 : moving ? h * 0.115 : h * 0.069;
-  text("AI ATLAS", w * 0.064, dy, w * (wide ? 0.019 : 0.032), brand, "#eef4ff");
-  text("by Kingmen", w * (moving ? 0.86 : 0.935), dy, w * (wide ? 0.015 : 0.024), brand, dim, "right");
+  if (cover) {
+    text("AI ATLAS", w * 0.064, dy, w * 0.019, brand, "#eef4ff");
+  } else if (signature) {
+    // The signature is drawn only on the media, never encoded in the preset or QR.
+    p.globalAlpha = 0.82;
+    text(signature, w * (moving ? 0.86 : 0.935), dy, w * (wide ? 0.015 : 0.024),
+      'Georgia, "Microsoft YaHei"', dim, "right", w * 0.43);
+    p.globalAlpha = 1;
+  }
   if (wide) {
     text(en ? "2026   /   MY AI ATLAS" : "2026   /   我的 AI 星图", w * 0.064, h * 0.313, 32, song, P[1]);
     if (cover) {
@@ -106,7 +113,7 @@ function compose(canvas, state, format = 0, page = 0, qr = true, seconds = null,
       text(label, w * 0.058, h * 0.492, 154, ink, gradient(96, 400, 636, 85), "left", w * 0.405);
       text(line, w * 0.065, h * 0.669, 35, song, "#e5eaff", "left", w * 0.42);
     }
-    text("AI ATLAS    /    2026", w * 0.065, h * 0.906, 19, brand, dim);
+
   } else {
     const center = moving ? w * 0.47 : w * 0.5;
     let over = en ? "2026    /    MY YEAR WITH AI" : "2026    /    我的 AI 年度四字",
@@ -115,7 +122,7 @@ function compose(canvas, state, format = 0, page = 0, qr = true, seconds = null,
     if (format === 2) {
       [over, main, under] = [
         [
-          en ? "2026    /    AI ATLAS" : "2026    /    我的 AI 星图",
+          en ? "2026    /    MY YEAR WITH AI" : "2026    /    我的 AI 星图",
           en ? "My AI Year" : "我的年度四字",
           en ? "Can you guess my phrase?" : "猜猜我选了哪四个字？",
         ],
@@ -165,9 +172,9 @@ function compose(canvas, state, format = 0, page = 0, qr = true, seconds = null,
       "center",
       w * (moving ? 0.79 : square && qr ? 0.6 : 0.88),
     );
-    if (!square)
+    if (format === 2)
       text(
-        format === 2 ? "AI ATLAS    /    0" + (page + 1) + "   OF   05" : "AI ATLAS    /    2026",
+        "0" + (page + 1) + "   /   05",
         0.065 * w,
         h * (moving ? 0.826 : 0.941),
         w * 0.018,

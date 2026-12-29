@@ -250,6 +250,26 @@
     videoURL = "",
     videoExt = "",
     cancelMovie;
+  const signature = $("#signature"), nickname = $("#nickname");
+  function credit() {
+    if (signature.value === "project") return "AI ATLAS · Kingmen";
+    if (signature.value !== "custom") return "";
+    return nickname.value.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, "").trim();
+  }
+  function resetCredit() {
+    signature.value = "none";
+    nickname.value = "";
+    $("#personal").hidden = $("#projectCredit").hidden = true;
+  }
+  signature.onchange = () => {
+    const custom = signature.value === "custom";
+    $("#personal").hidden = !custom;
+    $("#projectCredit").hidden = signature.value !== "project";
+    if (custom) nickname.focus();
+    else nickname.value = "";
+    preview();
+  };
+  nickname.oninput = () => preview();
   const say = (t) => ($("#status").textContent = t);
   const caption = () =>
     (en ? "My year with AI: " : "我的 AI 年度四字：") +
@@ -283,6 +303,7 @@
     if ($("#record").disabled)
       $("#record").textContent = en ? "Still images only in this browser" : "此浏览器仅支持静态图";
     $("#native").hidden = !navigator.share;
+    $("#native").disabled = true;
     $("#tweet").href =
       "https://twitter.com/intent/tweet?text=" +
       encodeURIComponent(caption()) +
@@ -303,10 +324,11 @@
         ),
       );
       if (job !== serial) return;
-      compose(poster, s, format, page, $("#qr").checked);
+      compose(poster, s, format, page, $("#qr").checked, null, false, credit());
       poster.toBlob((blob) => {
         if (job !== serial) return;
         encoded = blob;
+        $("#native").disabled = false;
         $("#png").disabled = !blob;
         say(
           blob
@@ -323,11 +345,14 @@
     }
   }
   function openShare() {
+    resetCredit();
     share.showModal();
     page = 0;
     preview();
   }
   share.onclose = () => {
+    resetCredit();
+    poster.width = poster.width;
     serial++;
     clearMovie();
     encoded = null;
@@ -384,7 +409,7 @@
     );
   };
   $("#native").onclick = async () => {
-    let data = { title: "AI ATLAS by Kingmen", text: caption(), url: shareURL(s) };
+    let data = { title: "AI ATLAS", text: caption(), url: shareURL(s) };
     try {
       if (encoded && navigator.canShare) {
         let files = [new File([encoded], basename() + ".png", { type: "image/png" })];
@@ -435,7 +460,8 @@
     };
     try {
       let film = document.createElement("canvas");
-      compose(film, s, 3, 0, false, 0);
+      const signed = credit();
+      compose(film, s, 3, 0, false, 0, false, signed);
       stream = film.captureStream(24);
       rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4800000 });
       rec.ondataavailable = (e) => {
@@ -479,7 +505,7 @@
           if (rec.state === "recording") rec.stop();
           return;
         }
-        compose(film, s, 3, 0, false, now);
+        compose(film, s, 3, 0, false, now, false, signed);
         btn.textContent =
           (en ? "Recording · " : "生成中 · ") + Math.floor(now) + (en ? " / 12s" : " / 12 秒");
       }, 1000 / 24);
@@ -487,6 +513,10 @@
       fail();
     }
   };
+  window.addEventListener("pagehide", () => {
+    if (share.open) share.close();
+    resetCredit();
+  });
   window.addEventListener("hashchange", readState);
   new ResizeObserver(size).observe(c);
   readState();

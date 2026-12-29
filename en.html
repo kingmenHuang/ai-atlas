@@ -8,7 +8,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; media-src blob:; form-action 'none'; object-src 'none'; connect-src 'none'"
     />
-    <title>My Year with AI · AI ATLAS by Kingmen</title>
+    <title>My Year with AI · AI ATLAS</title>
     <link rel="alternate" hreflang="en" href="https://kingmenhuang.github.io/ai-atlas/en.html" />
     <link rel="alternate" hreflang="zh-CN" href="https://kingmenhuang.github.io/ai-atlas/" />
     <meta name="theme-color" content="#040611" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="Your year with AI, in orbit · AI ATLAS" />
     <meta
       property="og:description"
-      content="A phrase, an orbit and your very own planet. Made by Kingmen."
+      content="A phrase, an orbit and your very own planet."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -28,12 +28,12 @@
     <meta property="og:image:alt" content="AI ATLAS 2026, a planet with luminous cyan and violet rings" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/AtlasRoman.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="atlas.css?v=credits1" />
     <script defer src="presets.js"></script>
     <script defer src="render.js"></script>
     <script defer src="assets/qrcode.js"></script>
-    <script defer src="poster.js"></script>
-    <script defer src="studio.js"></script>
+    <script defer src="poster.js?v=credits1"></script>
+    <script defer src="studio.js?v=credits1"></script>
   </head>
   <body>
     <main>
@@ -44,13 +44,7 @@
             <circle cx="25" cy="25" r="19" />
             <ellipse cx="25" cy="25" rx="25" ry="8" transform="rotate(-38 25 25)" />
             <path fill="currentColor" d="M25 9Q24 24 12 25Q24 26 25 41Q26 26 38 25Q26 24 25 9Z" /></svg
-          ><strong>AI ATLAS</strong
-          ><small
-            >by
-            <a href="https://github.com/kingmenHuang" target="_blank" rel="noopener noreferrer"
-              >Kingmen</a
-            ></small
-          >
+          ><strong>AI ATLAS</strong>
         </div>
         <nav>
           <a id="language" class="locale" href="./" lang="zh-CN" hreflang="zh-CN" aria-label="切换至中文"
@@ -113,14 +107,14 @@
         </div>
       </section>
       <footer>
-        <div>My AI Atlas <span>✦</span> <b>Kingmen</b></div>
-        <span class="preview">AI ATLAS　/　2026</span><button id="privacy">Privacy & credits</button>
+        <div>My AI Atlas <span>✦</span> 2026</div>
+        <button id="privacy">Privacy & credits</button>
       </footer>
     </main>
     <dialog id="info" aria-labelledby="infoTitle">
       <button class="close" aria-label="Close">×</button>
-      <div class="key">AI ATLAS　/　KINGMEN</div>
-      <h2 id="infoTitle">A note from Kingmen</h2>
+      <div class="key">AI ATLAS　/　2026</div>
+      <h2 id="infoTitle">About AI Atlas</h2>
       <p>
         The tools and accounts change, but some ideas stay with us all year. Pick the phrase that sounds
         most like you and give it a planet of its own.
@@ -132,7 +126,7 @@
       </p>
       <p>
         Links encode only preset IDs for your phrase, palette, typeface and orbit. Anyone with your link or
-        QR code can see those choices. When you share, the app you choose receives the content.
+        QR code can see those choices. A signature is optional. It appears only in your exported artwork or video. The app you share with receives what you choose to send.
       </p>
       <p>If you enjoyed your visit, leave a star on GitHub.</p>
       <div class="row">
@@ -143,7 +137,7 @@
           rel="noopener noreferrer"
           >☆　GitHub Star</a
         ><a href="https://github.com/kingmenHuang" target="_blank" rel="noopener noreferrer"
-          >Meet Kingmen ↗</a
+          >Created by Kingmen ↗</a
         >
       </div>
     </dialog>
@@ -164,6 +158,21 @@
             <button id="prev" aria-label="Previous">←</button><span></span
             ><button id="next" aria-label="Next">→</button>
           </div>
+          <div class="credit">
+            <label for="signature">Signature</label>
+            <select id="signature" autocomplete="off">
+              <option value="none" selected>Unsigned</option>
+              <option value="custom">My nickname</option>
+              <option value="project">Project credit</option>
+            </select>
+          </div>
+          <div id="personal" hidden>
+            <input id="nickname" type="text" maxlength="20" autocomplete="off" autocapitalize="off"
+              spellcheck="false" dir="auto" aria-label="Nickname" aria-describedby="nameHint"
+              placeholder="Enter a nickname" />
+            <small id="nameHint">Visible on images and clips only. Cleared on close.</small>
+          </div>
+          <small id="projectCredit" hidden>Adds “AI ATLAS · Kingmen” to images and clips.</small>
           <label><input type="checkbox" id="qr" checked /> Include a QR code for this planet</label>
           <div class="row">
             <button id="png" class="primary">Save PNG</button><button id="native">Share via…</button>

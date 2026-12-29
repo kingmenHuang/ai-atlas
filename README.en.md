@@ -2,7 +2,7 @@
 
 **[Make a planet](https://kingmenhuang.github.io/ai-atlas/en.html)** · [中文](README.md) · [Open a friend's planet](https://kingmenhuang.github.io/ai-atlas/en.html#v1-b310)
 
-[![A luminous blue planet with violet orbital rings. AI ATLAS by Kingmen.](assets/cover-en.jpg)](https://kingmenhuang.github.io/ai-atlas/en.html)
+[![A luminous blue planet with violet orbital rings. AI ATLAS.](assets/cover-en.jpg)](https://kingmenhuang.github.io/ai-atlas/en.html)
 
 What phrase sums up your year with AI? Maybe *One More Take*, *Keep Going*, or just *Imagine*. Choose a phrase and send a moving 3D planet to a friend. No installation, sign-in, API key or chat upload.
 
@@ -12,6 +12,7 @@ What phrase sums up your year with AI? Maybe *One More Take*, *Keep Going*, or j
 2. Pick from 12 phrases, 4 colors, 2 typefaces and 36 orbital layouts. Drag or use the arrow keys to rotate. Scroll or tap + and − to zoom. Pause the motion at any time.
 3. Choose **Finish → Share my planet**. Copy the link or caption, save a PNG, or use the system share sheet on supported browsers. The X shortcut pre-fills text and the link. Attach the image separately.
 4. Export a landscape card, square, five-slide carousel (one slide at a time), or vertical story. The QR code is optional. Supported browsers can record a silent 12-second MP4 or WebM in Story mode. Keep the tab in the foreground.
+5. Artwork is unsigned by default. In Share, choose **My nickname** or **Project credit** to add a signature to images and clips. Nicknames are cleared when the panel closes and stay out of links, QR codes, captions and filenames. To export clean artwork, leave **Unsigned** selected and turn off the QR code.
 
 The English and Chinese pages use the same presets. Switching languages preserves the style and translates the text. The camera resets when a link opens.
 
@@ -21,7 +22,7 @@ This edition uses choices, not chat analysis. It does not read your files or acc
 
 ## Run and contribute
 
-Serve the repository root with a static server such as `python -m http.server 8000 --bind 127.0.0.1`. Visit the local server on port 8000. No build or package installation is required. Run `node tests/links.cjs` for preset round trips. When self-hosting, change SITE in presets.js and the preview URLs in both HTML files. Keep preset IDs stable.
+Serve the repository root with a static server such as `python -m http.server 8000 --bind 127.0.0.1`. Visit the local server on port 8000. No build or package installation is required. Run `node tests/links.cjs` for preset round trips and `node tests/credits.cjs` to check signatures. When self-hosting, change SITE in presets.js and the preview URLs in both HTML files. Keep preset IDs stable.
 
 See [contribution notes](CONTRIBUTING.md). You can fork this project, modify it, and send pull requests. Please keep private chat records out of issues and commits.
 

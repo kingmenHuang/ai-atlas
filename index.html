@@ -8,7 +8,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; media-src blob:; form-action 'none'; object-src 'none'; connect-src 'none'"
     />
-    <title>我的 AI 星图 · AI ATLAS by Kingmen</title>
+    <title>我的 AI 星图 · AI ATLAS</title>
     <link rel="alternate" hreflang="en" href="https://kingmenhuang.github.io/ai-atlas/en.html" />
     <link rel="alternate" hreflang="zh-CN" href="https://kingmenhuang.github.io/ai-atlas/" />
     <meta name="theme-color" content="#040611" />
@@ -17,7 +17,7 @@
       content="选出你和 AI 的年度四字，点亮一颗能转动的 3D 星球。免费、开源，无需上传对话。"
     />
     <meta property="og:title" content="你和 AI 的一年，长什么样？ · AI ATLAS" />
-    <meta property="og:description" content="用四个字，做一颗属于你的 3D 星球。由 Kingmen 创作。" />
+    <meta property="og:description" content="用四个字，做一颗属于你的 3D 星球。" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image" content="https://kingmenhuang.github.io/ai-atlas/assets/cover.jpg" />
@@ -25,12 +25,12 @@
     <meta property="og:image:alt" content="AI ATLAS 2026，青紫色粒子环绕的星球" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/AtlasSong.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="atlas.css?v=credits1" />
     <script defer src="presets.js"></script>
     <script defer src="render.js"></script>
     <script defer src="assets/qrcode.js"></script>
-    <script defer src="poster.js"></script>
-    <script defer src="studio.js"></script>
+    <script defer src="poster.js?v=credits1"></script>
+    <script defer src="studio.js?v=credits1"></script>
   </head>
   <body>
     <main>
@@ -41,13 +41,7 @@
             <circle cx="25" cy="25" r="19" />
             <ellipse cx="25" cy="25" rx="25" ry="8" transform="rotate(-38 25 25)" />
             <path fill="currentColor" d="M25 9Q24 24 12 25Q24 26 25 41Q26 26 38 25Q26 24 25 9Z" /></svg
-          ><strong>AI ATLAS</strong
-          ><small
-            >by
-            <a href="https://github.com/kingmenHuang" target="_blank" rel="noopener noreferrer"
-              >Kingmen</a
-            ></small
-          >
+          ><strong>AI ATLAS</strong>
         </div>
         <nav>
           <a
@@ -111,21 +105,21 @@
         </div>
       </section>
       <footer>
-        <div>我的 AI 星图 <span>✦</span> <b>Kingmen</b></div>
-        <span class="preview">AI ATLAS　/　2026</span><button id="privacy">隐私与开源</button>
+        <div>我的 AI 星图 <span>✦</span> 2026</div>
+        <button id="privacy">隐私与开源</button>
       </footer>
     </main>
     <dialog id="info" aria-labelledby="infoTitle">
       <button class="close" aria-label="关闭说明">×</button>
-      <div class="key">AI ATLAS　/　KINGMEN</div>
-      <h2 id="infoTitle">来自 Kingmen 的星图</h2>
+      <div class="key">AI ATLAS　/　2026</div>
+      <h2 id="infoTitle">关于我的 AI 星图</h2>
       <p>换过账号，换过工具，有些想法还是陪了我们一整年。选一句最像你的话，做一颗自己的星球。</p>
       <p>
         这是免费开源的自选生成器，不会读取聊天、文件或账号，也不推断你的真实使用数据。本站没有分析脚本、广告或用户数据库。GitHub
         Pages 作为托管服务可能记录访问 IP。
       </p>
       <p>
-        分享链接仅含预设短句、配色、字体和轨道编号。任何收到链接的人都能还原这些选择。二维码与图片也会展示公开选项。选择外部分享时，内容会交给你选的应用。
+        分享链接仅含预设短句、配色、字体和轨道编号。任何收到链接的人都能还原这些选择。二维码与图片也会展示公开选项。署名可选，只会画在图片或短片中，关闭分享面板即清除。选择外部分享时，内容会交给你选的应用。
       </p>
       <p>如果你喜欢这片星空，欢迎给项目一颗 Star。</p>
       <div class="row">
@@ -136,7 +130,7 @@
           rel="noopener noreferrer"
           >☆　GitHub Star</a
         ><a href="https://github.com/kingmenHuang" target="_blank" rel="noopener noreferrer"
-          >认识 Kingmen ↗</a
+          >项目作者 Kingmen ↗</a
         >
       </div>
     </dialog>
@@ -156,6 +150,21 @@
             <button id="prev" aria-label="上一张">←</button><span></span
             ><button id="next" aria-label="下一张">→</button>
           </div>
+          <div class="credit">
+            <label for="signature">作品署名</label>
+            <select id="signature" autocomplete="off">
+              <option value="none" selected>不署名</option>
+              <option value="custom">我的昵称</option>
+              <option value="project">项目署名</option>
+            </select>
+          </div>
+          <div id="personal" hidden>
+            <input id="nickname" type="text" maxlength="20" autocomplete="off" autocapitalize="off"
+              spellcheck="false" dir="auto" aria-label="昵称" aria-describedby="nameHint"
+              placeholder="输入昵称" />
+            <small id="nameHint">昵称会出现在图片和短片里，关闭分享面板即清除。</small>
+          </div>
+          <small id="projectCredit" hidden>在图片和短片上标注「AI ATLAS · Kingmen」。</small>
           <label><input type="checkbox" id="qr" checked /> 带上同款星球二维码</label>
           <div class="row">
             <button id="png" class="primary">保存图片</button><button id="native">系统分享</button>
@@ -174,7 +183,7 @@
               target="_blank"
               rel="noopener noreferrer"
               href="https://github.com/kingmenHuang/ai-atlas"
-              >送 Kingmen 一颗 Star ↗</a
+              >为项目点亮 Star ↗</a
             >
           </p>
         </div>

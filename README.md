@@ -10,7 +10,7 @@
 
 选一句话，搭配星环、字体与配色，做一颗可以拖动、旋转、缩放的星球。把链接发给朋友，他们能看到同款星球，再动手做自己的。
 
-A browser-based 3D planet maker by **Kingmen**. Pick a four-character phrase, customize the orbit, and send a link. No sign-in, chat import or API key. Switch between English and Simplified Chinese without losing your chosen style.
+A browser-based 3D planet maker. Pick a four-character phrase, customize the orbit, and send a link. No sign-in, chat import or API key. Switch between English and Simplified Chinese without losing your chosen style.
 
 ## 制作与分享
 
@@ -18,6 +18,7 @@ A browser-based 3D planet maker by **Kingmen**. Pick a four-character phrase, cu
 2. 试试 12 组短句、4 款配色、2 款中文字体和 36 种轨道组合。拖动或用方向键旋转，滚轮或加减按钮缩放。
 3. 选择「完成制作」→「分享我的星球」。可以复制链接或配文、打开 X 的发帖页，或用支持系统分享的浏览器转发。X 配图请保存后手动附加。
 4. 海报支持 X 横图、朋友圈方图、小红书五张图集（逐张保存）和竖屏。二维码可关。支持录制的浏览器还可在竖屏页生成 12 秒静音短片，格式依浏览器为 MP4 或 WebM。请保持页面在前台。
+5. 作品默认不署名。分享时可改选「我的昵称」或「项目署名」。昵称只会出现在图片和短片里，关闭分享面板后清除。链接、二维码、配文和文件名都不含昵称。想要干净的画面，保持「不署名」并取消二维码即可。
 
 这是一款自选创作工具，不会根据你的聊天来分析年度使用情况。喜欢这颗星球，欢迎给 [AI ATLAS](https://github.com/kingmenHuang/ai-atlas) 一颗 **Star**。
 
@@ -30,7 +31,7 @@ A browser-based 3D planet maker by **Kingmen**. Pick a four-character phrase, cu
 
 ## 本机运行与测试
 
-无需安装前端依赖。在目录中启动静态服务器，例如 `python -m http.server 8000 --bind 127.0.0.1`，用浏览器打开本机 8000 端口。用 `node tests/links.cjs` 检查分享参数。自行部署时，记得更换 `presets.js` 中的 SITE 和 `index.html` 里的预览图地址，否则二维码和复制的链接仍会指向原站。
+无需安装前端依赖。在目录中启动静态服务器，例如 `python -m http.server 8000 --bind 127.0.0.1`，用浏览器打开本机 8000 端口。用 `node tests/links.cjs` 检查分享参数，用 `node tests/credits.cjs` 验证署名选项。自行部署时，记得更换 `presets.js` 中的 SITE 和 `index.html` 里的预览图地址，否则二维码和复制的链接仍会指向原站。
 
 ## 参与改进
 

@@ -111,13 +111,7 @@ header {
   color: var(--tone);
   filter: drop-shadow(0 0 8px #7fdfff73);
 }
-.brand small {
-  font: 13px Arial;
-  letter-spacing: 0.02em;
-  border-left: 1px solid #8692b966;
-  padding-left: 14px;
-  color: #abb7d8;
-}
+
 .brand b {
   font-weight: 600;
   color: #f4f5ff;
@@ -517,10 +511,7 @@ dialog hr {
     font-size: 13px;
     gap: 7px;
   }
-  .brand small {
-    font-size: 11px;
-    padding-left: 7px;
-  }
+
   .brand svg {
     width: 32px;
     height: 32px;
@@ -592,10 +583,7 @@ dialog hr {
 .brand strong {
   font-size: 0.91em;
 }
-.brand small a {
-  font-weight: 700;
-  color: #ecf6ff;
-}
+
 nav .about span {
   font-size: 19px;
   line-height: 1;
@@ -749,6 +737,29 @@ video {
 input {
   accent-color: var(--tone);
 }
+.sharetools .credit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+.sharetools .credit label {
+  margin: 0;
+  color: #d7e6ff;
+}
+#signature, #nickname {
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: #eff6ff;
+  background: #0b1123;
+  border: 1px solid #a0bded55;
+  border-radius: 10px;
+}
+#signature { min-width: 55%; cursor: pointer; }
+#nickname { width: 100%; font-size: 16px; margin-top: 10px; }
+#signature:focus-visible, #nickname:focus-visible { outline: 2px solid var(--tone); }
+.sharetools small { display: block; font-size: 12px; line-height: 1.6; color: #bfcee9; margin-top: 6px; }
 .sharetools .row .primary {
   margin: 0;
   min-width: 0;
@@ -859,9 +870,7 @@ button:disabled {
   .brand {
     letter-spacing: 0.07em;
   }
-  .brand small {
-    display: block;
-  }
+
   #editor {
     max-width: 360px;
   }
@@ -1040,9 +1049,7 @@ html:lang(en) .sharetools .row > * {
   header {
     margin: 0 3vw;
   }
-  .brand small {
-    font-size: 10px;
-  }
+
   .brand svg {
     width: 26px;
   }
@@ -1084,9 +1091,7 @@ html:lang(en) .sharetools .row > * {
   }
 }
 @media (max-width: 365px) {
-  header .brand small {
-    display: none;
-  }
+
   html:lang(en) #pname {
     display: none;
   }
