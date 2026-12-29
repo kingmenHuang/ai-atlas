@@ -1,4 +1,4 @@
-"""AI ATLAS 2026. Windows Python 3.11+. Only fixed status codes go to stdout."""
+"""AI ATLAS 2026. Windows and macOS Python 3.11+. Only fixed status codes go to stdout."""
 from pathlib import Path
 from collections import Counter,defaultdict
 from datetime import date,timedelta
@@ -6,17 +6,19 @@ import sys,json,base64,re,statistics,os,subprocess,contextlib,tempfile,ctypes
 studio=Path(__file__).resolve().parent
 pub=studio.parent
 def run():
- if sys.platform!='win32' or not __debug__:raise RuntimeError()
+ if sys.platform not in ('win32','darwin') or not __debug__:raise RuntimeError()
  sys.path.insert(0,str(studio))
  import sources as collect
  out=Path(sys.argv[1])
  if not out.is_absolute() or not collect.local(out) or out.drive.upper()=='C:' or out.resolve().is_relative_to(pub) or not collect.ok(out.parent):raise ValueError()
  if not out.exists():
-  out.mkdir()
-  sid=subprocess.check_output(['whoami','/user','/fo','csv','/nh'])
-  uid=re.search(rb'S-1-5-21-[0-9-]+',sid)[0].decode()
-  subprocess.run(['icacls',str(out),'/inheritance:r','/grant:r','*'+uid+':(OI)(CI)F'],check=True,capture_output=True)
+  out.mkdir(mode=0o700)
+  if sys.platform=='win32':
+   sid=subprocess.check_output(['whoami','/user','/fo','csv','/nh'])
+   uid=re.search(rb'S-1-5-21-[0-9-]+',sid)[0].decode()
+   subprocess.run(['icacls',str(out),'/inheritance:r','/grant:r','*'+uid+':(OI)(CI)F'],check=True,capture_output=True)
   (out/'.atlas-private').touch()
+ if sys.platform=='darwin' and (out.stat().st_uid!=os.getuid() or out.stat().st_mode&0o077):raise ValueError()
  if not collect.ok(out) or not (out/'.atlas-private').is_file():raise RuntimeError()
  tempfile.tempdir=str(out)
  exports=[Path(p) for p in sys.argv[2:]]

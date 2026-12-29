@@ -2,16 +2,25 @@
 from pathlib import Path
 import os,sys,sqlite3,json,io,re,stat,ctypes
 home=Path.home()
-roam=Path(os.getenv('APPDATA',home/'AppData/Roaming'))
+roam=home/'Library/Application Support' if sys.platform=='darwin' else Path(os.getenv('APPDATA',home/'AppData/Roaming'))
 folders={'Codex':home/'.codex','CursorApp':roam/'Cursor'}
 R={'Codex':[folders['Codex']], 'WorkBuddy':[home/'.workbuddy',home/'.workbuddy-ai'],
  'Antigravity':[home/'.gemini/antigravity'], 'DeepSeek Harness':[home/'.dsh'],
  'LM Studio':[home/'.lmstudio'],'CodeBuddy':[home/'.codebuddy']}
 def local(p):
+ if sys.platform=='darwin':
+  return p.is_relative_to(home) and not any(part in ('Mobile Documents','CloudStorage') for part in p.parts)
  return bool(p.drive and len(p.drive)==2 and ctypes.windll.kernel32.GetDriveTypeW(p.anchor)==3)
 def ok(p):
  if not local(p):return False
  try:
+  if sys.platform=='darwin':
+   device=home.stat().st_dev
+   for a in (p,*p.parents):
+    entry=a.lstat()
+    if stat.S_ISLNK(entry.st_mode) or entry.st_dev!=device or getattr(entry,'st_flags',0)&0x40000000:return False
+    if a==home:break
+   return True
   return not any(a.lstat().st_file_attributes & (stat.FILE_ATTRIBUTE_REPARSE_POINT|stat.FILE_ATTRIBUTE_OFFLINE) for a in (p,*p.parents))
  except OSError:return False
 for app,roots in R.items():R[app]=[p for p in roots if ok(p)]

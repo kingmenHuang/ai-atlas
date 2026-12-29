@@ -1,0 +1,40 @@
+name: macOS preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mac.yml','build_mac.sh','mac_atlas.py','engine/**','tests/portable_smoke.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+            python: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+            python: x64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.python }}
+      - run: |
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          bash build_mac.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mac-preview-${{ matrix.arch }}
+          path: |
+            AI-Atlas-*.zip
+            AI-Atlas-*.sha256
+          if-no-files-found: error
+          retention-days: 7
