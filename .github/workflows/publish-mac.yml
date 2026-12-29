@@ -1,0 +1,28 @@
+name: Publish tested Mac preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-mac.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Require both native tests on the release commit
+        run: |
+          set -euo pipefail
+          test "$(gh run view 52565314184 --json conclusion,headSha --jq '.conclusion+" "+.headSha')" = 'success 0d7f44981643aa63d543f81cdf950d0013592aa4'
+          gh run download 52565314184 -n Mac-preview-arm64 -n Mac-preview-x86_64
+          for arch in arm64 x86_64; do
+            cd "Mac-preview-$arch"
+            sha256sum --check "AI-Atlas-$arch.sha256"
+            unzip -tq "AI-Atlas-$arch.zip"
+            unzip -Z1 "AI-Atlas-$arch.zip" | awk '!/^(AI Atlas.app\/|__MACOSX\/)/ || /AI-Atlas-Private|AI-Atlas-2026.html|\.jsonl$|\.sqlite$/ {bad=1} END {exit bad}'
+            cd ..
+          done
+          gh release create v2026.1.0-mac.1 --prerelease --target 0d7f44981643aa63d543f81cdf950d0013592aa4 --title "AI Atlas · macOS preview 1" --notes "Apple Silicon (M series): arm64. Intel: x86_64. No Developer ID or Apple notarization. Gatekeeper may block launch. Keep security protections enabled. Tested on native GitHub runners with synthetic accounts only. macOS 开发预览，未公证，系统可能阻止打开。解压后打开 AI Atlas.app，报告保存在本机 Library/Application Support/AI Atlas。请勿公开完整年报。" Mac-preview-arm64/AI-Atlas-arm64.{zip,sha256} Mac-preview-x86_64/AI-Atlas-x86_64.{zip,sha256}
