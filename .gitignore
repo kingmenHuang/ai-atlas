@@ -1,0 +1,22 @@
+# Keep all conversation exports and local data outside this directory.
+.env*
+*.key
+*.pem
+*.zip
+*.jsonl
+*.sqlite*
+*.db
+*.log
+*.json
+*.csv
+*.mp4
+*.webm
+*.bak
+node_modules/
+.superpowers/
+Private/
+Imports/
+Reports/
+Share/
+.DS_Store
+Thumbs.db
