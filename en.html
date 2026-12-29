@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; media-src blob:; form-action 'none'; object-src 'none'; connect-src 'none'"
+    />
+    <title>My Year with AI · AI ATLAS by Kingmen</title>
+    <link rel="alternate" hreflang="en" href="https://kingmenhuang.github.io/ai-atlas/en.html" />
+    <link rel="alternate" hreflang="zh-CN" href="https://kingmenhuang.github.io/ai-atlas/" />
+    <meta name="theme-color" content="#040611" />
+    <meta
+      name="description"
+      content="Turn a phrase from your year with AI into a 3D planet. Free and open source. No chat uploads."
+    />
+    <meta property="og:title" content="Your year with AI, in orbit · AI ATLAS" />
+    <meta
+      property="og:description"
+      content="A phrase, an orbit and your very own planet. Made by Kingmen."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://kingmenhuang.github.io/ai-atlas/assets/cover-en.jpg" />
+    <meta name="twitter:image" content="https://kingmenhuang.github.io/ai-atlas/assets/cover-en.jpg" />
+    <meta property="og:image:alt" content="AI ATLAS 2026, a planet with luminous cyan and violet rings" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/AtlasRoman.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="atlas.css" />
+    <script defer src="presets.js"></script>
+    <script defer src="render.js"></script>
+    <script defer src="assets/qrcode.js"></script>
+    <script defer src="poster.js"></script>
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <main>
+      <canvas id="ambient" aria-hidden="true"></canvas>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 50 50" fill="none" stroke="currentColor">
+            <circle cx="25" cy="25" r="19" />
+            <ellipse cx="25" cy="25" rx="25" ry="8" transform="rotate(-38 25 25)" />
+            <path fill="currentColor" d="M25 9Q24 24 12 25Q24 26 25 41Q26 26 38 25Q26 24 25 9Z" /></svg
+          ><strong>AI ATLAS</strong
+          ><small
+            >by
+            <a href="https://github.com/kingmenHuang" target="_blank" rel="noopener noreferrer"
+              >Kingmen</a
+            ></small
+          >
+        </div>
+        <nav>
+          <a id="language" class="locale" href="./" lang="zh-CN" hreflang="zh-CN" aria-label="切换至中文"
+            >中文</a
+          >
+          <button id="learn">About</button
+          ><a
+            class="about"
+            href="https://github.com/kingmenHuang/ai-atlas"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Star AI ATLAS on GitHub"
+            ><span>☆</span> GitHub Star</a
+          >
+        </nav>
+      </header>
+      <section>
+        <div id="content">
+          <div id="intro" aria-live="polite">
+            <div class="key" id="eyebrow">2026 / My year with AI</div>
+            <h1>One More Take</h1>
+            <p id="message">Even my final draft got a sequel.</p>
+          </div>
+          <div id="action">
+            <div id="editor" hidden>
+              <div class="row" id="options" role="group" aria-label="Pick your phrase"></div>
+              <div class="colours">
+                <div class="row" id="palettes" role="group" aria-label="Palette"></div>
+                <span id="pname"></span>
+                <button id="shuffle" title="Change the ring angle">⤨ Shuffle orbit</button>
+              </div>
+              <div class="row" id="fonts" role="group" aria-label="Title typeface">
+                <button data-font="0">One More Take</button><button data-font="1">One More Take</button>
+              </div>
+            </div>
+            <div class="ctas">
+              <button class="primary" id="start">Make a planet <span>→</span></button
+              ><button id="secondary" class="sub">Share</button>
+            </div>
+            <div class="hint">
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7">
+                <path d="M12 2L3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6" /></svg
+              ><span id="tip">Choose a phrase and a color. No chat uploads.</span>
+            </div>
+          </div>
+        </div>
+        <div id="scene">
+          <canvas
+            id="orb"
+            tabindex="0"
+            aria-label="Interactive 3D planet. Drag or use arrow keys to rotate."
+          ></canvas>
+          <div class="tools">
+            <span>Drag to rotate</span>
+            <button id="pause" aria-label="Pause" title="Pause" class="play">Ⅱ</button>
+            <button id="less" aria-label="Zoom out" title="Zoom out">−</button
+            ><button id="more" aria-label="Zoom in" title="Zoom in">+</button>
+            <button id="home" aria-label="Reset view" title="Reset view">↺</button>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div>My AI Atlas <span>✦</span> <b>Kingmen</b></div>
+        <span class="preview">AI ATLAS　/　2026</span><button id="privacy">Privacy & credits</button>
+      </footer>
+    </main>
+    <dialog id="info" aria-labelledby="infoTitle">
+      <button class="close" aria-label="Close">×</button>
+      <div class="key">AI ATLAS　/　KINGMEN</div>
+      <h2 id="infoTitle">A note from Kingmen</h2>
+      <p>
+        The tools and accounts change, but some ideas stay with us all year. Pick the phrase that sounds
+        most like you and give it a planet of its own.
+      </p>
+      <p>
+        This free, open-source generator uses your selections. It never reads your files, accounts or chats,
+        or estimates your usage. There are no ads, analytics scripts or user database. GitHub Pages logs
+        visitor IP addresses for security.
+      </p>
+      <p>
+        Links encode only preset IDs for your phrase, palette, typeface and orbit. Anyone with your link or
+        QR code can see those choices. When you share, the app you choose receives the content.
+      </p>
+      <p>If you enjoyed your visit, leave a star on GitHub.</p>
+      <div class="row">
+        <a
+          class="primary"
+          href="https://github.com/kingmenHuang/ai-atlas"
+          target="_blank"
+          rel="noopener noreferrer"
+          >☆　GitHub Star</a
+        ><a href="https://github.com/kingmenHuang" target="_blank" rel="noopener noreferrer"
+          >Meet Kingmen ↗</a
+        >
+      </div>
+    </dialog>
+    <dialog id="share" aria-labelledby="shareTitle">
+      <button class="close" aria-label="Close sharing">×</button>
+      <div class="key">AI ATLAS　/　2026</div>
+      <h2 id="shareTitle">Share your planet</h2>
+      <div class="sharegrid">
+        <div class="art">
+          <canvas id="poster" aria-label="Poster preview"></canvas
+          ><video controls playsinline hidden></video>
+        </div>
+        <div class="sharetools">
+          <div class="row" id="formats">
+            <button>X / 16:9</button><button>Square</button><button>Carousel</button><button>Story</button>
+          </div>
+          <div id="pages" hidden>
+            <button id="prev" aria-label="Previous">←</button><span></span
+            ><button id="next" aria-label="Next">→</button>
+          </div>
+          <label><input type="checkbox" id="qr" checked /> Include a QR code for this planet</label>
+          <div class="row">
+            <button id="png" class="primary">Save PNG</button><button id="native">Share via…</button>
+          </div>
+          <div id="film" hidden>
+            <button id="record">Make a 12s clip</button><button id="saveMovie" hidden>Save clip</button>
+          </div>
+          <div class="row">
+            <button id="copylink">Copy link</button><button id="caption">Caption</button
+            ><a id="tweet" rel="noopener noreferrer" target="_blank">Post on X ↗</a>
+          </div>
+          <input id="manual" readonly hidden aria-label="Select and copy" />
+          <p id="status" role="status" aria-live="polite"></p>
+          <p class="fine">
+            Links keep your style and reset the view. X gets the caption and link. Attach your image
+            separately.<br />Like your planet?
+            <a target="_blank" rel="noopener noreferrer" href="https://github.com/kingmenHuang/ai-atlas"
+              >Star the project ↗</a
+            >
+          </p>
+        </div>
+      </div>
+    </dialog>
+    <noscript>Enable JavaScript to make a planet.</noscript>
+  </body>
+</html>

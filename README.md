@@ -1,5 +1,7 @@
 # AI ATLAS · 我的 AI 星图
 
+**[English documentation](README.en.md) · [English app](https://kingmenhuang.github.io/ai-atlas/en.html)**
+
 [**制作一颗 3D 星球**](https://kingmenhuang.github.io/ai-atlas/)　·　[看一颗示例星球](https://kingmenhuang.github.io/ai-atlas/#v1-b310)　·　[Kingmen](https://github.com/kingmenHuang)
 
 [![AI ATLAS 2026 · 你和 AI 的一年长什么样？](assets/cover.jpg)](https://kingmenhuang.github.io/ai-atlas/)
@@ -8,7 +10,7 @@
 
 选一句话，搭配星环、字体与配色，做一颗可以拖动、旋转、缩放的星球。把链接发给朋友，他们能看到同款星球，再动手做自己的。
 
-A browser-based 3D planet maker by **Kingmen**. Pick a four-character phrase, customize the orbit, and send a link. No sign-in, chat import or API key. The current UI is in Simplified Chinese.
+A browser-based 3D planet maker by **Kingmen**. Pick a four-character phrase, customize the orbit, and send a link. No sign-in, chat import or API key. Switch between English and Simplified Chinese without losing your chosen style.
 
 ## 制作与分享
 
@@ -30,7 +32,13 @@ A browser-based 3D planet maker by **Kingmen**. Pick a four-character phrase, cu
 
 无需安装前端依赖。在目录中启动静态服务器，例如 `python -m http.server 8000 --bind 127.0.0.1`，用浏览器打开本机 8000 端口。用 `node tests/links.cjs` 检查分享参数。自行部署时，记得更换 `presets.js` 中的 SITE 和 `index.html` 里的预览图地址，否则二维码和复制的链接仍会指向原站。
 
+## 参与改进
+
+代码采用 [MIT 许可](LICENSE)，允许修改和再分发，请保留版权和许可声明。欢迎通过 [Fork 和 Pull Request](CONTRIBUTING.md) 改进星图。
+
 ## 字体与第三方代码
+
+- 英文艺术字体采用 [Cinzel](assets/AtlasRoman-OFL.txt) 和 [Great Vibes](assets/AtlasHand-OFL.txt) 的本地子集。
 
 - 中文标题为站酷小薇、马善政，英文字标为 Michroma。本项目使用重命名的字形子集，遵循 [站酷小薇 OFL](assets/AtlasSong-OFL.txt)、[马善政 OFL](assets/AtlasBrush-OFL.txt)、[Michroma OFL](assets/AtlasBrand-OFL.txt)。
 - [QR Code Generator 1.4.4](https://github.com/kazuhikoarase/qrcode-generator) © Kazuhiko Arase，见 [MIT 许可](assets/QR-LICENSE.txt)。

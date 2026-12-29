@@ -6,7 +6,7 @@ const sizes = [
   [1080, 1920],
 ];
 function shareURL(state) {
-  return SITE + encodeSky(state);
+  return SITE + (en ? "en.html" : "") + encodeSky(state);
 }
 function stampQR(ctx, url, x, y, span) {
   const q = qrcode(0, "M");
@@ -61,6 +61,10 @@ function compose(canvas, state, format = 0, page = 0, qr = true, seconds = null,
     p.fillStyle = color;
     p.textAlign = align;
     p.textBaseline = "middle";
+    if (en) {
+      const width = p.measureText(str).width;
+      if (width > limit) p.font = (size * limit) / width + "px " + family + ", serif";
+    }
     p.fillText(str, x, y, limit);
   };
   const gradient = (x, y, wid, hei) => {
@@ -72,18 +76,32 @@ function compose(canvas, state, format = 0, page = 0, qr = true, seconds = null,
     return l;
   };
   const brand = "AtlasBrand",
-    song = "AtlasSong",
+    song = en ? "AtlasRoman" : "AtlasSong",
     ink = inkFamily(state);
   const dim = "#b9c7e7";
   const dy = wide ? h * 0.1 : moving ? h * 0.115 : h * 0.069;
   text("AI ATLAS", w * 0.064, dy, w * (wide ? 0.019 : 0.032), brand, "#eef4ff");
   text("by Kingmen", w * (moving ? 0.86 : 0.935), dy, w * (wide ? 0.015 : 0.024), brand, dim, "right");
   if (wide) {
-    text("2026   /   我的 AI 星图", w * 0.064, h * 0.313, 32, song, P[1]);
+    text(en ? "2026   /   MY AI ATLAS" : "2026   /   我的 AI 星图", w * 0.064, h * 0.313, 32, song, P[1]);
     if (cover) {
-      text("你和 AI 的一年", w * 0.061, h * 0.455, 100, song, gradient(92, 400, 635, 55));
-      text("长什么样？", w * 0.061, h * 0.61, 108, song, gradient(92, 555, 546, 65));
-      text("选一句话，做一颗星球。", w * 0.065, h * 0.754, 37, song, "#e5eaff");
+      text(
+        en ? "Your year" : "你和 AI 的一年",
+        w * 0.061,
+        h * 0.455,
+        en ? 92 : 100,
+        song,
+        gradient(92, 400, 635, 55),
+      );
+      text(en ? "with AI" : "长什么样？", w * 0.061, h * 0.61, 108, song, gradient(92, 555, 546, 65));
+      text(
+        en ? "One phrase. One planet." : "选一句话，做一颗星球。",
+        w * 0.065,
+        h * 0.754,
+        37,
+        song,
+        "#e5eaff",
+      );
     } else {
       text(label, w * 0.058, h * 0.492, 154, ink, gradient(96, 400, 636, 85), "left", w * 0.405);
       text(line, w * 0.065, h * 0.669, 35, song, "#e5eaff", "left", w * 0.42);
@@ -91,30 +109,38 @@ function compose(canvas, state, format = 0, page = 0, qr = true, seconds = null,
     text("AI ATLAS    /    2026", w * 0.065, h * 0.906, 19, brand, dim);
   } else {
     const center = moving ? w * 0.47 : w * 0.5;
-    let over = "2026    /    我的 AI 年度四字",
+    let over = en ? "2026    /    MY YEAR WITH AI" : "2026    /    我的 AI 年度四字",
       main = label,
       under = line;
     if (format === 2) {
       [over, main, under] = [
-        ["2026    /    我的 AI 星图", "我的年度四字", "猜猜我选了哪四个字？"],
+        [
+          en ? "2026    /    AI ATLAS" : "2026    /    我的 AI 星图",
+          en ? "My AI Year" : "我的年度四字",
+          en ? "Can you guess my phrase?" : "猜猜我选了哪四个字？",
+        ],
         ["2026    /    01", label, line],
         ["2026    /    02", title, echo],
-        ["2026    /    03", P[0], "每次提问，点亮你的宇宙。"],
-        ["2026    /    04", "你的四个字", "扫码生成你的专属星球。"],
+        ["2026    /    03", P[0], en ? "Every question lights a star." : "每次提问，点亮你的宇宙。"],
+        [
+          "2026    /    04",
+          en ? "Your Turn" : "你的四个字",
+          en ? "Scan to make a planet." : "扫码生成你的专属星球。",
+        ],
       ][page];
 
-      if (page === 4 && !qr) under = "你和 AI 的一年长什么样？";
+      if (page === 4 && !qr) under = en ? "What was your year with AI like?" : "你和 AI 的一年长什么样？";
     }
     if (moving) {
       if (t < 2.5) {
-        main = "我的年度四字";
-        under = "猜猜我选了哪四个字？";
+        main = en ? "My AI Year" : "我的年度四字";
+        under = en ? "Can you guess my phrase?" : "猜猜我选了哪四个字？";
       } else if (t > 5 && t < 8.5) {
         main = title;
         under = echo;
       } else if (t >= 8.5) {
         main = label;
-        under = "你的四个字是什么？";
+        under = en ? "What’s your phrase?" : "你的四个字是什么？";
       }
     }
     const base = square ? 0.813 : tall ? 0.175 : 0.17;

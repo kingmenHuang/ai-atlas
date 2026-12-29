@@ -84,7 +84,7 @@
   function pause() {
     let p = $("#pause");
     p.textContent = anim ? "Ⅱ" : "▶";
-    p.title = anim ? "暂停自转" : "开始自转";
+    p.title = anim ? (en ? "Pause" : "暂停自转") : en ? "Play" : "开始自转";
     p.setAttribute("aria-label", p.title);
   }
   pause();
@@ -121,25 +121,38 @@
     document.body.style.setProperty("--ink", inkFamily(s));
     $("#eyebrow").textContent =
       mode === 1
-        ? "选一句最像你的话"
+        ? en
+          ? "Choose your phrase"
+          : "选一句最像你的话"
         : shared && mode === 0
-          ? "2026　好友的 AI 星图"
-          : "2026　我的 AI 年度四字";
+          ? en
+            ? "2026   /   A friend’s AI planet"
+            : "2026　好友的 AI 星图"
+          : en
+            ? "2026   /   My year with AI"
+            : "2026　我的 AI 年度四字";
     $("h1").textContent = a[0];
+    $("#language").href = (en ? "./" : "en.html") + (mode === 0 && !shared ? "" : encodeSky(s));
+    document.body.classList.toggle("script", !!s.font);
+    if (en) document.body.style.setProperty("--letters", Math.max(a[0].length, 8));
     for (const sample of $("#fonts").children) sample.textContent = a[0];
     $("#message").textContent = a[1];
     $("#editor").hidden = mode !== 1;
     $("main").classList.toggle("edit", mode === 1);
     $("#start").firstChild.nodeValue = [
-      shared ? "我也做一颗 " : "定制我的星球 ",
-      "完成制作 ",
-      "分享我的星球 ",
+      shared ? (en ? "Make mine " : "我也做一颗 ") : en ? "Make a planet " : "定制我的星球 ",
+      en ? "Finish " : "完成制作 ",
+      en ? "Share my planet " : "分享我的星球 ",
     ][mode];
-    $("#secondary").textContent = ["分享星图", "随机灵感", "调整样式"][mode];
+    $("#secondary").textContent = [
+      en ? "Share" : "分享星图",
+      en ? "Surprise me" : "随机灵感",
+      en ? "Customize" : "调整样式",
+    ][mode];
     $("#tip").textContent = [
-      "自选生成 · 不用登录，不读取聊天记录",
-      "选择短句、配色和字体，拖动星球试试",
-      "分享链接只包含预设样式编号",
+      en ? "No sign-in. Your chats stay private." : "自选生成 · 不用登录，不读取聊天记录",
+      en ? "Pick a phrase, color and font. Drag to turn." : "选择短句、配色和字体，拖动星球试试",
+      en ? "Only preset codes go in your link." : "分享链接只包含预设样式编号",
     ][mode];
     $("#pname").textContent = p[0];
     for (let [selector, n] of [
@@ -172,7 +185,10 @@
     $("#palettes").append(b);
   });
   [...$("#fonts").children].forEach((btn, i) => {
-    btn.setAttribute("aria-label", i ? "马善政手写体" : "站酷小薇体");
+    btn.setAttribute(
+      "aria-label",
+      i ? (en ? "Great Vibes script" : "马善政手写体") : en ? "Cinzel serif" : "站酷小薇体",
+    );
     btn.title = btn.getAttribute("aria-label");
     btn.onclick = () => {
       s.font = i;
@@ -236,11 +252,11 @@
     cancelMovie;
   const say = (t) => ($("#status").textContent = t);
   const caption = () =>
-    "我的 AI 年度四字：" +
+    (en ? "My year with AI: " : "我的 AI 年度四字：") +
     phrases[s.answer][0] +
-    "。" +
+    (en ? " — " : "。") +
     phrases[s.answer][1] +
-    "\n你的四个字是什么？ #我的AI星图";
+    (en ? "\nWhat’s yours? #AIAtlas" : "\n你的四个字是什么？ #我的AI星图");
   const basename = () => "AI-Atlas-" + ["X", "Moments", "Note-" + (page + 1), "Story"][format];
   function clearMovie() {
     if (cancelMovie) cancelMovie();
@@ -251,7 +267,7 @@
     poster.hidden = false;
     $("#saveMovie").hidden = true;
     videoURL = "";
-    $("#record").textContent = "生成 12 秒竖屏短片";
+    $("#record").textContent = en ? "Make a 12s clip" : "生成 12 秒竖屏短片";
   }
   const controls = [...$("#formats").children];
   async function preview() {
@@ -264,7 +280,8 @@
     $("#pages span").textContent = page + 1 + " / 5";
     $("#film").hidden = format !== 3;
     $("#record").disabled = !window.MediaRecorder || !poster.captureStream;
-    if ($("#record").disabled) $("#record").textContent = "此浏览器仅支持静态图";
+    if ($("#record").disabled)
+      $("#record").textContent = en ? "Still images only in this browser" : "此浏览器仅支持静态图";
     $("#native").hidden = !navigator.share;
     $("#tweet").href =
       "https://twitter.com/intent/tweet?text=" +
@@ -272,11 +289,18 @@
       "&url=" +
       encodeURIComponent(shareURL(s));
     $("#png").disabled = true;
-    $("#png").textContent = format === 2 ? "保存第 " + (page + 1) + " 张" : "保存图片";
-    say("正在绘制…");
+    $("#png").textContent =
+      format === 2
+        ? (en ? "Save image " : "保存第 ") + (page + 1) + (en ? "" : " 张")
+        : en
+          ? "Save PNG"
+          : "保存图片";
+    say(en ? "Rendering…" : "正在绘制…");
     try {
       await Promise.all(
-        ["AtlasBrand", "AtlasSong", inkFamily(s)].map((font) => document.fonts.load("40px " + font)),
+        ["AtlasBrand", en ? "AtlasRoman" : "AtlasSong", inkFamily(s)].map((font) =>
+          document.fonts.load("40px " + font),
+        ),
       );
       if (job !== serial) return;
       compose(poster, s, format, page, $("#qr").checked);
@@ -286,12 +310,16 @@
         $("#png").disabled = !blob;
         say(
           blob
-            ? sizes[format].join(" × ") + "  ·  PNG" + (format === 3 ? "　短片不含二维码及声音" : "")
-            : "未能生成海报，请重试",
+            ? sizes[format].join(" × ") +
+                "  ·  PNG" +
+                (format === 3 ? (en ? " · Silent clip, no QR" : "　短片不含二维码及声音") : "")
+            : en
+              ? "Image unavailable. Try again."
+              : "未能生成海报，请重试",
         );
       }, "image/png");
     } catch {
-      say("未能载入海报资源，请刷新页面重试。");
+      say(en ? "Could not load artwork. Please reload." : "未能载入海报资源，请刷新页面重试。");
     }
   }
   function openShare() {
@@ -324,14 +352,14 @@
   async function copy(str) {
     try {
       await navigator.clipboard.writeText(str);
-      say("已复制，可粘贴给朋友。");
+      say(en ? "Copied. Share it with a friend." : "已复制，可粘贴给朋友。");
     } catch {
       let input = $("#manual");
       input.hidden = false;
       input.value = str;
       input.focus();
       input.select();
-      say("请手动复制下方内容。");
+      say(en ? "Select the text to copy it." : "请手动复制下方内容。");
     }
   }
   $("#copylink").onclick = () => copy(shareURL(s));
@@ -349,7 +377,11 @@
     let url = URL.createObjectURL(encoded);
     download(url, basename() + ".png");
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-    say("如未开始下载，可长按预览保存或使用系统分享。");
+    say(
+      en
+        ? "If needed, hold the image or use device sharing."
+        : "如未开始下载，可长按预览保存或使用系统分享。",
+    );
   };
   $("#native").onclick = async () => {
     let data = { title: "AI ATLAS by Kingmen", text: caption(), url: shareURL(s) };
@@ -360,7 +392,12 @@
       }
       await navigator.share(data);
     } catch (e) {
-      if (e.name !== "AbortError") say("此应用不支持直接分享，请保存海报并复制链接。");
+      if (e.name !== "AbortError")
+        say(
+          en
+            ? "Try saving the image and copying the link."
+            : "此应用不支持直接分享，请保存海报并复制链接。",
+        );
     }
   };
   $("#saveMovie").onclick = () => {
@@ -372,7 +409,7 @@
       (x) => MediaRecorder.isTypeSupported(x),
     );
     if (!mime) {
-      say("录制不可用，请保存竖版图片。");
+      say(en ? "Recording unavailable. Save a still image instead." : "录制不可用，请保存竖版图片。");
       return;
     }
     let stream,
@@ -390,7 +427,11 @@
     const fail = () => {
       stopped = true;
       finish();
-      say("录制中断，请保持页面在前台，或使用竖版图片。");
+      say(
+        en
+          ? "Interrupted. Keep this tab open or save a still image."
+          : "录制中断，请保持页面在前台，或使用竖版图片。",
+      );
     };
     try {
       let film = document.createElement("canvas");
@@ -414,8 +455,8 @@
         movie.hidden = false;
         poster.hidden = true;
         $("#saveMovie").hidden = false;
-        btn.textContent = "重新生成";
-        say("12 秒静音短片 · " + videoExt.toUpperCase() + " · 720 × 1280");
+        btn.textContent = en ? "Record again" : "重新生成";
+        say((en ? "12s silent clip · " : "12 秒静音短片 · ") + videoExt.toUpperCase() + " · 720 × 1280");
       };
       rec.start();
       btn.disabled = true;
@@ -425,11 +466,11 @@
         if (rec.state !== "inactive") rec.stop();
         finish();
       };
-      say("正在本机录制，请保持此页在前台。");
+      say(en ? "Recording locally. Keep this tab active." : "正在本机录制，请保持此页在前台。");
       timer = setInterval(() => {
         if (document.hidden) {
           cancelMovie();
-          say("已取消后台录制。");
+          say(en ? "Stopped when the page went into the background." : "已取消后台录制。");
           return;
         }
         let now = (performance.now() - begin) / 1000;
@@ -439,7 +480,8 @@
           return;
         }
         compose(film, s, 3, 0, false, now);
-        btn.textContent = "生成中 · " + Math.floor(now) + " / 12 秒";
+        btn.textContent =
+          (en ? "Recording · " : "生成中 · ") + Math.floor(now) + (en ? " / 12s" : " / 12 秒");
       }, 1000 / 24);
     } catch {
       fail();

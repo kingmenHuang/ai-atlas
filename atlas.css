@@ -946,3 +946,148 @@ button:disabled {
     height: 42px;
   }
 }
+
+@font-face {
+  font-family: AtlasRoman;
+  src: url("assets/AtlasRoman.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: AtlasHand;
+  src: url("assets/AtlasHand.woff2") format("woff2");
+  font-display: swap;
+}
+nav a.locale {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  min-width: 36px;
+  color: var(--tone);
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid #9bbffe66;
+}
+:lang(en) body {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+html:lang(en) h1 {
+  font-size: clamp(35px, calc(58vw / var(--letters, 13)), 125px);
+  letter-spacing: 0.005em;
+  line-height: 1.36;
+  padding: 0.1em 0;
+}
+html:lang(en) .script h1 {
+  font-size: clamp(44px, calc(79vw / var(--letters, 13)), 160px);
+  line-height: 1.4;
+  padding: 0.05em 0.16em 0.04em 0.06em;
+}
+html:lang(en) #message {
+  font:
+    400 clamp(16px, 1.45vw, 23px) / 1.6 Georgia,
+    serif;
+  letter-spacing: 0.012em;
+}
+html:lang(en) .key {
+  font:
+    500 12px/1.5 "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.21em;
+  text-transform: uppercase;
+}
+html:lang(en) #options {
+  grid-template-columns: repeat(3, 1fr);
+}
+html:lang(en) #fonts button {
+  font: 16px AtlasRoman;
+  letter-spacing: 0;
+}
+html:lang(en) #fonts button + button {
+  font: 23px AtlasHand;
+}
+html:lang(en) .sharetools .row > * {
+  padding-inline: 5px;
+}
+@media (max-width: 760px), (max-aspect-ratio: 11/10) {
+  html:lang(en) h1 {
+    font-size: clamp(32px, calc(115vw / var(--letters, 13)), 88px);
+  }
+  html:lang(en) .script h1 {
+    font-size: clamp(42px, calc(154vw / var(--letters, 13)), 114px);
+  }
+  html:lang(en) main.edit h1 {
+    font-size: clamp(32px, calc(111vw / var(--letters, 13)), 68px);
+  }
+  html:lang(en) .key {
+    font-size: 10px;
+  }
+  html:lang(en) .edit #scene {
+    min-height: 261px;
+  }
+  html:lang(en) .edit .hint {
+    line-height: 1.3;
+  }
+  html:lang(en) #editor {
+    max-width: 412px;
+  }
+  html:lang(en) #fonts button {
+    font-size: 14px;
+  }
+  html:lang(en) #fonts button + button {
+    font-size: 19px;
+  }
+}
+@media (max-width: 450px) {
+  header {
+    margin: 0 3vw;
+  }
+  .brand small {
+    font-size: 10px;
+  }
+  .brand svg {
+    width: 26px;
+  }
+  .brand {
+    gap: 5px;
+  }
+  nav {
+    gap: 5px;
+  }
+  nav a.about {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+  html:lang(en) #options button {
+    font-size: 12px;
+    padding: 5px 0;
+  }
+  html:lang(en) #action {
+    padding-inline: 8px;
+  }
+  html:lang(en) .colours #palettes {
+    gap: 7px;
+  }
+  html:lang(en) #shuffle {
+    font-size: 11px;
+    padding: 5px 6px;
+  }
+  html:lang(en) .tools {
+    bottom: -3px;
+  }
+  html:lang(en) #fonts {
+    gap: 5px;
+  }
+  html:lang(en) #fonts button {
+    padding-inline: 5px;
+  }
+  html:lang(en) .sharetools .row > * {
+    font-size: 11px;
+  }
+}
+@media (max-width: 365px) {
+  header .brand small {
+    display: none;
+  }
+  html:lang(en) #pname {
+    display: none;
+  }
+}
