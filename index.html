@@ -8,16 +8,16 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; media-src blob:; form-action 'none'; object-src 'none'; connect-src 'none'"
     />
-    <title>我的 AI 星图 · AI ATLAS</title>
+    <title>2026 AI 年度使用报告 · AI Atlas</title>
     <link rel="alternate" hreflang="en" href="https://kingmenhuang.github.io/ai-atlas/en.html" />
     <link rel="alternate" hreflang="zh-CN" href="https://kingmenhuang.github.io/ai-atlas/" />
     <meta name="theme-color" content="#040611" />
     <meta
       name="description"
-      content="选出你和 AI 的年度四字，点亮一颗能转动的 3D 星球。免费、开源，无需上传对话。"
+      content="汇总电脑上多个 AI 工具、多个账号的使用记录，生成私人年度报告和专属星球。免费开源，聊天记录留在本机。"
     />
     <meta property="og:title" content="你和 AI 的一年，长什么样？ · AI ATLAS" />
-    <meta property="og:description" content="用四个字，做一颗属于你的 3D 星球。" />
+    <meta property="og:description" content="汇总电脑上多个 AI 工具、多个账号的使用记录，生成私人年度报告和专属星球。免费开源，聊天记录留在本机。" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image" content="https://kingmenhuang.github.io/ai-atlas/assets/cover.jpg" />
@@ -25,24 +25,24 @@
     <meta property="og:image:alt" content="AI ATLAS 2026，青紫色粒子环绕的星球" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/AtlasSong.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="atlas.css?v=orbit13" />
+    <link rel="stylesheet" href="atlas.css?v=annual15" />
     <script defer src="presets.js"></script>
     <script defer src="render.js"></script>
     <script defer src="assets/qrcode.js"></script>
-    <script defer src="poster.js?v=orbit13"></script>
-    <script defer src="studio.js?v=cards14"></script>
+    <script defer src="poster.js?v=annual15"></script>
+    <script defer src="studio.js?v=annual15"></script>
   </head>
   <body>
     <main>
       <canvas id="ambient" aria-hidden="true"></canvas>
       <header>
-        <div class="brand">
+        <button class="brand" id="brandHome" aria-label="返回首页">
           <svg viewBox="0 0 50 50" fill="none" stroke="currentColor">
             <circle cx="25" cy="25" r="19" />
             <ellipse cx="25" cy="25" rx="25" ry="8" transform="rotate(-38 25 25)" />
             <path fill="currentColor" d="M25 9Q24 24 12 25Q24 26 25 41Q26 26 38 25Q26 24 25 9Z" /></svg
           ><strong>AI ATLAS</strong>
-        </div>
+        </button>
         <nav>
           <a
             id="language"
@@ -58,13 +58,24 @@
       </header>
       <section>
         <div id="content">
-          <div id="intro" aria-live="polite">
+          <div id="welcome">
+            <div class="edition">✦　2026　 /　 AI ATLAS</div>
+            <h1 id="headline">你的 AI 年报<br><em>一颗专属星球</em></h1>
+            <p>这一年，你和 AI 聊了多少次？<br>汇总电脑上多个工具和账号的记录，看看最常用的模型、最忙的一天，还有你的年度 AI 风格。</p>
+          </div>
+          <div id="firstActions">
+            <div class="launch"><button id="real" class="primary">生成我的真实年报 <span>↗</span></button>
+              <button id="seeSample">查看年报样例 →</button></div>
+            <p>Windows / Mac　 ·　 免费开源　 ·　 对话留在本机</p>
+            <button id="play">只想在线做一张星球卡？ <span>✧</span></button>
+          </div>
+          <div id="intro" hidden aria-live="polite">
             <div class="purpose">选一句年度口头禅，做张 AI 星球卡</div>
             <div class="key" id="eyebrow">2026　我的 AI 年度四字</div>
-            <h1>再改一版</h1>
+            <h1 id="cardTitle">再改一版</h1>
             <p id="message">今年的终稿，也有了续集。</p>
           </div>
-          <div id="action">
+          <div id="action" hidden>
             <div id="editor" hidden>
               <div class="row" id="options" role="group" aria-label="挑选年度四字"></div>
               <div class="colours">
@@ -103,15 +114,21 @@
         <button id="privacy">隐私与开源</button>
       </footer>
     </main>
+    <dialog id="sample" aria-label="年报分享样例">
+      <button class="close" aria-label="关闭">×</button>
+      <div class="key">分享卡样例 · 模拟数据</div>
+      <canvas id="sampleCard" width="621" height="828"></canvas>
+      <button id="sampleReal" class="primary">生成我的真实年报 ↗</button>
+    </dialog>
     <dialog id="portable" aria-labelledby="portableTitle">
       <button class="close" aria-label="关闭">×</button>
       <div class="key">AI ATLAS　/　2026</div>
       <h2 id="portableTitle">生成我的 AI 年度使用报告</h2>
       <p>看看你和 AI 聊了多少次、活跃了多少天、用过哪些模型。只统计这台电脑上能读取的记录。</p>
       <p>① 把链接发到电脑　② 选择系统下载　③ 在本机运行，打开年报后自选分享数据</p>
-      <button type="button" id="reportLink" style="color:#a0ecff;padding:6px 0 12px">复制链接，发到电脑打开 ⧉</button>
-      <input id="manualReport" hidden readonly aria-label="URL" style="width:100%">
-      <div class="platform"><button id="pcTab">Windows x64</button><button id="macTab">macOS</button></div>
+      <button type="button" id="reportLink">复制链接，发到电脑打开 ⧉</button>
+      <input id="manualReport" hidden readonly aria-label="URL">
+      <p>新版样例已上线，客户端仍为上一版，尚未包含新分享卡。</p><div class="platform"><button id="pcTab">Windows x64</button><button id="macTab">macOS</button></div>
       <div id="winInfo">
       <p>无需安装 Python 或 Git。请完整解压到非 C、非系统盘的私有目录，避开云同步文件夹，然后双击 AI Atlas.exe。</p>
       <p>此版未签名。请先核对 SHA-256，保留系统安全防护。完整年报仅供本人查看。</p>
@@ -130,7 +147,7 @@
       <div class="key">AI ATLAS　/　LOCAL</div>
       <h2 id="guideTitle">生成我的真实年报</h2>
       <p id="copyStatus" role="status"></p>
-      <textarea id="promptText" readonly rows="6" aria-label="年报提示词">请在 Windows 本机非 C、非系统、非同步的固定盘私有新目录（含临时目录）用 Git 克隆 https://github.com/kingmenHuang/ai-atlas.git 并检出核对 69ef693a2f0277fd18a5b0b7143a491f07756354，只运行 python -I -B -S setup_atlas.py 自动校验安装公开依赖后离线生成当前用户的 2026 多账号 AI 星球年报，禁止自行搜索或查看历史、读取报告、上传或向模型提供个人数据，仅回复状态与本地路径，失败即停。</textarea>
+      <textarea id="promptText" readonly rows="6" aria-label="年报提示词">请在 Windows 本机非 C、非系统、非同步的固定盘私有新目录（含临时目录）用 Git 克隆 https://github.com/kingmenHuang/ai-atlas.git 并检出核对 9b1fc025f7245fccc6dc11582d528223cb67e3d3，只运行 python -I -B -S setup_atlas.py 自动校验安装公开依赖后离线生成当前用户的 2026 多账号 AI 星球年报，禁止自行搜索或查看历史、读取报告、上传或向模型提供个人数据，仅回复状态与本地路径，失败即停。</textarea>
       <p>粘贴给能执行本地命令的 AI 助手。需要 Windows x64 · Git · CPython 3.11–3.15 和非系统盘。请勿在聊天中上传记录。</p>
       <a href="https://github.com/kingmenHuang/ai-atlas/blob/main/SKILL.md" target="_blank" rel="noreferrer">查看执行规范 ↗</a>
     </dialog>

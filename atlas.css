@@ -1089,3 +1089,32 @@ html:lang(en) .sharetools .row > * {
 .platform [aria-pressed=true]{color:#aaf5ff;background:#8ce9ff18;border-color:#92efffaa}
 .purpose{font:500 clamp(14px,1.15vw,19px)/1.6 system-ui;color:#dbf8ff;margin:0 0 10px}
 @media(max-width:420px){footer{margin-inline:3vw;flex-wrap:wrap;height:auto;min-height:44px}.hint{font-size:11px}}
+
+/* Annual report front page */
+.edition {font:600 13px AtlasBrand,Arial,sans-serif;letter-spacing:.18em;color:var(--tone)}
+main.landing #headline{background:none;-webkit-text-fill-color:#f6f9ff;font:500 clamp(48px,5.45vw,102px)/1.26 "Microsoft YaHei UI",sans-serif;letter-spacing:-.045em;padding:0;margin:22px 0}
+main.landing #headline em{font:400 1.16em/1.25 "Kaiti SC",KaiTi,STKaiti,serif;letter-spacing:.025em;background:linear-gradient(110deg,#9eefff,#e1d2ff 68%,#ffdcb4);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+html:lang(en) main.landing #headline{font-family:Georgia,serif;font-size:clamp(48px,6vw,108px)}
+html:lang(en) main.landing #headline em{font:italic 1.1em Georgia,serif}
+#welcome p{color:#c8d8f2;max-width:26em;line-height:1.85;font-size:clamp(16px,1.25vw,21px);margin:0}
+#firstActions{margin-top:32px}
+.launch{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+#firstActions p{color:#aabdd7;font-size:13px;margin:18px 0}
+#play{color:var(--tone);font-size:14px;border-bottom:1px dotted #8cafdf66}
+#sample{width:min(94vw,510px);max-height:94svh;text-align:center}
+#sampleCard{display:block;max-width:100%;height:auto;max-height:65svh;object-fit:contain;margin:14px auto 6px}
+#sample .key{font-size:12px}
+#reportLink{color:var(--tone);padding:4px 0 10px}
+#manualReport{width:100%}
+@media(max-width:760px),(max-aspect-ratio:11/10){
+ #welcome,#firstActions{position:relative;z-index:1;padding:0 14px}
+ #welcome{grid-row:1;margin-top:18px}
+ main.landing #headline,html:lang(en) main.landing #headline{font-size:clamp(31px,8vw,56px);line-height:1.1;margin:10px 0}
+ #welcome p{font-size:14px;line-height:1.6;margin:auto}
+ #firstActions{grid-row:3;margin:0 0 12px}
+ .launch{justify-content:center;gap:14px}
+ .launch .primary{font-size:15px;padding:12px 17px;min-width:0;gap:10px}
+ #firstActions p{font-size:12px;margin:10px 0 4px}
+ .edition{font-size:11px}
+ main.landing #scene{min-height:245px}
+}

@@ -8,18 +8,18 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; media-src blob:; form-action 'none'; object-src 'none'; connect-src 'none'"
     />
-    <title>My Year with AI · AI ATLAS</title>
+    <title>Your 2026 AI Year in Review · AI Atlas</title>
     <link rel="alternate" hreflang="en" href="https://kingmenhuang.github.io/ai-atlas/en.html" />
     <link rel="alternate" hreflang="zh-CN" href="https://kingmenhuang.github.io/ai-atlas/" />
     <meta name="theme-color" content="#040611" />
     <meta
       name="description"
-      content="Turn a phrase from your year with AI into a 3D planet. Free and open source. No chat uploads."
+      content="Turn local histories across AI tools and accounts into a private year in review and a personal planet. Free and open source."
     />
     <meta property="og:title" content="Your year with AI, in orbit · AI ATLAS" />
     <meta
       property="og:description"
-      content="A phrase, an orbit and your very own planet."
+      content="Turn local histories across AI tools and accounts into a private year in review and a personal planet. Free and open source."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -28,24 +28,24 @@
     <meta property="og:image:alt" content="AI ATLAS 2026, a planet with luminous cyan and violet rings" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/AtlasRoman.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="atlas.css?v=orbit13" />
+    <link rel="stylesheet" href="atlas.css?v=annual15" />
     <script defer src="presets.js"></script>
     <script defer src="render.js"></script>
     <script defer src="assets/qrcode.js"></script>
-    <script defer src="poster.js?v=orbit13"></script>
-    <script defer src="studio.js?v=cards14"></script>
+    <script defer src="poster.js?v=annual15"></script>
+    <script defer src="studio.js?v=annual15"></script>
   </head>
   <body>
     <main>
       <canvas id="ambient" aria-hidden="true"></canvas>
       <header>
-        <div class="brand">
+        <button class="brand" id="brandHome" aria-label="Home">
           <svg viewBox="0 0 50 50" fill="none" stroke="currentColor">
             <circle cx="25" cy="25" r="19" />
             <ellipse cx="25" cy="25" rx="25" ry="8" transform="rotate(-38 25 25)" />
             <path fill="currentColor" d="M25 9Q24 24 12 25Q24 26 25 41Q26 26 38 25Q26 24 25 9Z" /></svg
           ><strong>AI ATLAS</strong>
-        </div>
+        </button>
         <nav>
           <a id="language" class="locale" href="./" lang="zh-CN" hreflang="zh-CN" aria-label="切换至中文"
             >中文</a
@@ -55,13 +55,24 @@
       </header>
       <section>
         <div id="content">
-          <div id="intro" aria-live="polite">
+          <div id="welcome">
+            <div class="edition">✦　2026　 /　 AI ATLAS</div>
+            <h1 id="headline">Your AI year<br><em>in orbit</em></h1>
+            <p>How many conversations did you have with AI?<br>Explore your top models, busiest day and AI style across tools and accounts on this computer.</p>
+          </div>
+          <div id="firstActions">
+            <div class="launch"><button id="real" class="primary">Get my report <span>↗</span></button>
+              <button id="seeSample">View sample →</button></div>
+            <p>Windows / Mac　 ·　 Open source　 ·　 Local only</p>
+            <button id="play">Just make a planet card online <span>✧</span></button>
+          </div>
+          <div id="intro" hidden aria-live="polite">
             <div class="purpose">Pick a phrase. Make your AI planet card.</div>
             <div class="key" id="eyebrow">2026 / My year with AI</div>
-            <h1>One More Take</h1>
+            <h1 id="cardTitle">One More Take</h1>
             <p id="message">Even my final draft got a sequel.</p>
           </div>
-          <div id="action">
+          <div id="action" hidden>
             <div id="editor" hidden>
               <div class="row" id="options" role="group" aria-label="Pick your phrase"></div>
               <div class="colours">
@@ -105,15 +116,21 @@
         <button id="privacy">Privacy & credits</button>
       </footer>
     </main>
+    <dialog id="sample" aria-label="Sample report card">
+      <button class="close" aria-label="Close">×</button>
+      <div class="key">SAMPLE CARD · FICTIONAL DATA</div>
+      <canvas id="sampleCard" width="621" height="828"></canvas>
+      <button id="sampleReal" class="primary">Get my report ↗</button>
+    </dialog>
     <dialog id="portable" aria-labelledby="portableTitle">
       <button class="close" aria-label="Close">×</button>
       <div class="key">AI ATLAS　/　2026</div>
       <h2 id="portableTitle">Make your AI year in review</h2>
       <p>Count your chats, active days and models across supported accounts. Only local records are used.</p>
       <p>① Send this link to your computer. ② Download for your system. ③ Run locally and choose what to share.</p>
-      <button type="button" id="reportLink" style="color:#a0ecff;padding:6px 0 12px">Copy link for desktop ⧉</button>
-      <input id="manualReport" hidden readonly aria-label="URL" style="width:100%">
-      <div class="platform"><button id="pcTab">Windows x64</button><button id="macTab">macOS</button></div>
+      <button type="button" id="reportLink">Copy link for desktop ⧉</button>
+      <input id="manualReport" hidden readonly aria-label="URL">
+      <p>The new card is a preview. Downloads still contain the previous design.</p><div class="platform"><button id="pcTab">Windows x64</button><button id="macTab">macOS</button></div>
       <div id="winInfo">
       <p>No Python or Git needed. Extract fully to a private, unsynced local drive outside C and the system drive. Open AI Atlas.exe.</p>
       <p>Unsigned build. Verify SHA-256 first and keep system protections on. Keep the HTML report private.</p>
@@ -132,7 +149,7 @@
       <div class="key">AI ATLAS　/　LOCAL</div>
       <h2 id="guideTitle">Your private AI year</h2>
       <p id="copyStatus" role="status"></p>
-      <textarea id="promptText" readonly rows="6" aria-label="Prompt">On Windows use Git in a fresh private unsynced fixed-drive folder outside C and the system drive (including temp) to clone https://github.com/kingmenHuang/ai-atlas.git, check out and verify 69ef693a2f0277fd18a5b0b7143a491f07756354, then run only python -I -B -S setup_atlas.py to verify and install public dependencies and generate my offline 2026 multi-account AI planet report, never inspect histories or reports or send personal data to a model or network, return only status and local path and stop on error.</textarea>
+      <textarea id="promptText" readonly rows="6" aria-label="Prompt">On Windows use Git in a fresh private unsynced fixed-drive folder outside C and the system drive (including temp) to clone https://github.com/kingmenHuang/ai-atlas.git, check out and verify 9b1fc025f7245fccc6dc11582d528223cb67e3d3, then run only python -I -B -S setup_atlas.py to verify and install public dependencies and generate my offline 2026 multi-account AI planet report, never inspect histories or reports or send personal data to a model or network, return only status and local path and stop on error.</textarea>
       <p>Paste into an assistant with local shell access. Windows x64 · Git · CPython 3.11–3.15 required. Keep your files on your device.</p>
       <a href="https://github.com/kingmenHuang/ai-atlas/blob/main/SKILL.md" target="_blank" rel="noreferrer">Review the skill ↗</a>
     </dialog>
