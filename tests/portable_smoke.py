@@ -20,4 +20,5 @@ html = page.read_text(encoding='utf8')
 record = json.loads(html.split('const dataset=')[1].split(';')[0])
 assert record['all']['accounts']==2 and record['all']['n']==2
 assert 'fixture-id-' not in html and 'fixture text stays private' not in html
+assert 'function portrait(' in html and 'const qrBits=' in html and 'id="highlights"' in html
 print('PASS anonymous fixture')

@@ -1,9 +1,9 @@
-name: macOS preview
+name: AI Atlas 2026.1.1
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/mac.yml','build_mac.sh','mac_atlas.py','engine/**','tests/portable_smoke.py']
+    paths: ['.github/workflows/mac.yml']
 permissions:
   contents: read
 jobs:
@@ -38,3 +38,55 @@ jobs:
             AI-Atlas-*.sha256
           if-no-files-found: error
           retention-days: 7
+
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build with pinned public dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -Type Directory cache
+          Invoke-WebRequest https://www.python.org/ftp/python/3.14.4/python-3.14.4-embed-amd64.zip -OutFile cache/embed9.zip
+          $lock = Get-Content wheels.lock -Raw | ConvertFrom-Json
+          foreach ($key in 'cpython-314','protobuf') { Invoke-WebRequest $lock.$key[0] -OutFile "cache/$key.whl" }
+          python -I -B build_portable.py cache "$env:RUNNER_TEMP/atlas"
+          if ($LASTEXITCODE) { throw 'Build failed' }
+          python -I -B tests/portable_smoke.py "$env:RUNNER_TEMP/atlas"
+          if ($LASTEXITCODE) { throw 'Fixture failed' }
+          Push-Location "$env:RUNNER_TEMP/atlas"
+          $zip = 'AI-Atlas-Windows-x64.zip'
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  $zip" | Set-Content SHA256.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows
+          path: |
+            ${{ runner.temp }}/atlas/AI-Atlas-Windows-x64.zip
+            ${{ runner.temp }}/atlas/SHA256.txt
+          if-no-files-found: error
+  release:
+    needs: [native, windows]
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - name: Verify and publish only the application archives and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256.txt AI-Atlas-arm64.sha256 AI-Atlas-x86_64.sha256
+          for z in *.zip; do
+            unzip -tq "$z"
+            unzip -Z1 "$z" | awk '/AI-Atlas-Private|AI-Atlas-2026.html|\.jsonl$|\.sqlite$|fixture/ {bad=1} END {exit bad}'
+          done
+          gh release create v2026.1.1 --target "$GITHUB_SHA" --title "AI Atlas 2026 · v1.1" --notes "年度 AI 风格与高峰时刻、个性化星球分享卡和扫码制作指引。全部本地分析。Windows x64 未签名。Mac 预览版 arm64 适用于 Apple Silicon，x86_64 适用于 Intel，未公证。请保留系统防护并校验下载文件。Private offline reports, daily rhythms and redesigned share cards. Windows is unsigned. Mac preview is not notarized. Do not share the full report." AI-Atlas-Windows-x64.zip SHA256.txt AI-Atlas-arm64.{zip,sha256} AI-Atlas-x86_64.{zip,sha256}
