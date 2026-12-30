@@ -1,0 +1,30 @@
+name: Apple Silicon compatibility
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/apple15.yml']
+permissions:
+  contents: read
+jobs:
+  arm:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9b1fc025f7245fccc6dc11582d528223cb67e3d3
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: arm64
+      - run: |
+          test "$(uname -m)" = arm64
+          bash build_mac.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mac-preview-arm64
+          path: |
+            AI-Atlas-arm64.zip
+            AI-Atlas-arm64.sha256
+          if-no-files-found: error
+          retention-days: 7
