@@ -1,12 +1,16 @@
 # AI ATLAS · Your year with AI
 
-[Windows x64 ZIP](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/AI-Atlas-Windows-x64.zip) · [SHA-256](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/SHA256.txt) · [Build and verify](BUILD.md)
+**2026.1.1** · Create your annual report from supported local tools and multiple accounts. Explore a 24-hour activity chart and see why you got your annual style. Review any selected numbers or model labels before sharing. The QR code always opens the public installation guide. The web sample is fictional.
 
-Unsigned portable build. Extract to a private unsynced non-system drive outside C. [macOS previews](https://github.com/kingmenHuang/ai-atlas/releases/tag/v2026.1.0-mac.1) are experimental and not notarized. Git and Python are needed only for the prompt flow.
+[Release notes and previous versions](https://github.com/kingmenHuang/ai-atlas/releases)
+
+[Windows x64 ZIP](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.1/AI-Atlas-Windows-x64.zip) · [SHA-256](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.1/SHA256.txt) · [Build and verify](BUILD.md)
+
+Unsigned portable build. Extract to a private unsynced non-system drive outside C. [macOS previews](https://github.com/kingmenHuang/ai-atlas/releases/tag/v2026.1.1) are experimental and not notarized. Git and Python are needed only for the prompt flow.
 
 First run downloads pinned wheels before local analysis. In Share, opt in to all recognized tool and model names and save each page separately.
 
-[Copy a prompt](PROMPT.md) · [AI Atlas skill](SKILL.md) · Windows x64 · Git · CPython 3.11–3.15. The website only copies instructions. Local processing uses known tool stores, with optional JSON exports. Never submit reports or chats.
+[Copy a prompt](PROMPT.md) · [AI Atlas skill](SKILL.md) · Windows x64 · Git · CPython 3.11–3.15. Preview a sample and copy instructions on the website. Local processing uses known tool stores, with optional JSON exports. Never submit reports or chats.
 
 **[Make a planet](https://kingmenhuang.github.io/ai-atlas/en.html)** · [中文](README.md) · [Open a friend's planet](https://kingmenhuang.github.io/ai-atlas/en.html#v1-b310)
 

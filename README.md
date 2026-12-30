@@ -1,12 +1,16 @@
 # AI ATLAS · 我的 AI 星图
 
-[Windows x64 ZIP](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/AI-Atlas-Windows-x64.zip) · [SHA-256](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.0/SHA256.txt) · [构建与验证](BUILD.md)
+**2026.1.1** · 汇总本机多个 AI 工具和账号的使用记录。年报新增 24 小时活动图和年度风格解读。分享前请核对勾选的数字及模型名称。二维码只指向公开制作指引。官网样例使用虚构数据。
 
-便携版未签名，无需 Git 或 Python。解压至非 C、非系统盘的私有非同步目录。[Mac 双架构预览下载](https://github.com/kingmenHuang/ai-atlas/releases/tag/v2026.1.0-mac.1)，未公证。下方环境要求仅适用于提示词流程。
+[更新说明和历史版本](https://github.com/kingmenHuang/ai-atlas/releases)
 
-首次运行先下载并校验依赖，再本地分析。分享卡可勾选全部工具和可识别模型名称，多页请逐页保存。
+[Windows x64 ZIP](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.1/AI-Atlas-Windows-x64.zip) · [SHA-256](https://github.com/kingmenHuang/ai-atlas/releases/download/v2026.1.1/SHA256.txt) · [构建与验证](BUILD.md)
 
-[复制年报提示词](PROMPT.md) · [查看 Skill](SKILL.md) · 需要 Windows x64 · Git · CPython 3.11–3.15。网页只复制指令，本机引擎按已知工具目录读取，可另指定 JSON 导出。请勿提交报告或对话。
+便携版未签名，无需 Git 或 Python。解压至非 C、非系统盘的私有非同步目录。[Mac 双架构预览下载](https://github.com/kingmenHuang/ai-atlas/releases/tag/v2026.1.1)，未公证。下方环境要求仅适用于提示词流程。
+
+使用提示词首次运行时先下载并校验依赖，再本地分析。分享卡可勾选全部工具和可识别模型名称，多页请逐页保存。
+
+[复制年报提示词](PROMPT.md) · [查看 Skill](SKILL.md) · 需要 Windows x64 · Git · CPython 3.11–3.15。网页版可预览卡片和复制指令，本机引擎按已知工具目录读取，可另指定 JSON 导出。请勿提交报告或对话。
 
 **[English documentation](README.en.md) · [English app](https://kingmenhuang.github.io/ai-atlas/en.html)**
 
