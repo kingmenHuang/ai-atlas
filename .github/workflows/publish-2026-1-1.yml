@@ -1,0 +1,48 @@
+name: Publish verified 2026.1.1 from native runners
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-2026-1-1.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify successful checks from the same source on all three native runners
+        run: |
+          set -euo pipefail
+          test "$(gh run view 52642750651 --json headSha --jq .headSha)" = "9b1fc025f7245fccc6dc11582d528223cb67e3d3"
+          test "$(gh run view 52643575632 --json conclusion,headSha --jq '.conclusion+" "+.headSha')" = "success e1d487e6360aca4cfafddbc3ffb669ecdd5771dd"
+          for job in 162908350682 162908351192 162911106476; do
+            test "$(gh api "repos/$GH_REPO/actions/jobs/$job" --jq .conclusion)" = success
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52642750651
+          name: Windows
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52642750651
+          name: Mac-preview-x86_64
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52643575632
+          name: Mac-preview-arm64
+      - name: Publish checked packages only
+        run: |
+          set -euo pipefail
+          if gh release view v2026.1.1 >/dev/null 2>&1; then exit 0; fi
+          sha256sum -c SHA256.txt AI-Atlas-arm64.sha256 AI-Atlas-x86_64.sha256
+          for z in *.zip; do
+            unzip -tq "$z"
+            unzip -Z1 "$z" | awk '/AI-Atlas-Private|AI-Atlas-2026.html|\.jsonl$|\.sqlite$|fixture/ {bad=1} END {exit bad}'
+          done
+          gh release create v2026.1.1 --target "9b1fc025f7245fccc6dc11582d528223cb67e3d3" --title "AI Atlas 2026 · v1.1" --notes "年度 AI 风格与高峰时刻、个性化星球分享卡和扫码制作指引。全部本地分析。Windows x64 未签名。Mac 预览版 arm64 适用于 Apple Silicon，x86_64 适用于 Intel，未公证。请保留系统防护并校验下载文件。Private offline reports, daily rhythms and redesigned share cards. Windows is unsigned. Mac preview is not notarized. Do not share the full report." AI-Atlas-Windows-x64.zip SHA256.txt AI-Atlas-arm64.{zip,sha256} AI-Atlas-x86_64.{zip,sha256}
